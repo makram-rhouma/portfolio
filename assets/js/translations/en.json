@@ -1,0 +1,70 @@
+{
+  "name": "Makram Ben Rhouma",
+  "title": "Web & Mobile developer",
+  "showContacts": "Show Contacts",
+  "hideContacts": "Hide Contacts",
+  "email": "Email",
+  "phone": "Phone",
+  "birthday": "Birthday",
+  "location": "Location",
+  "nav": {
+    "about": "About",
+    "resume": "Resume",
+    "portfolio": "Portfolio",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "about": {
+    "title": "About me",
+    "description1": "I am a passionate and results-driven Full Stack & Mobile Developer with 1.5+ years of hands-on experience in building web and mobile applications using Angular, Spring Boot, and Flutter. I also specialize in UI/UX design using Figma and Adobe XD, from initial wireframes to fully functional products.",
+    "description2": "I'm currently open to work and actively seeking new opportunities in Germany, ideally within a team focused on scalable, user-centered solutions where I can grow as a developer and designer.",
+    "serviceTitle": "What i'm doing",
+    "services": {
+      "webDev": {
+        "title": "Full Stack Web Development",
+        "description": "Building scalable and secure applications using Angular, Spring Boot, and PostgreSQL."
+      },
+      "mobileDev": {
+        "title": "Mobile App Development",
+        "description": "Developing cross-platform apps using Flutter, Firebase, and MVVM architecture."
+      },
+      "uiux": {
+        "title": "UI/UX Design",
+        "description": "Creating high-fidelity mockups and user-centric designs using Figma."
+      },
+      "wordpress": {
+        "title": "WordPress Development",
+        "description": "Building and customizing fast, SEO-friendly websites for businesses using WordPress."
+      }
+    },
+    "testimonialsTitle": "Testimonials",
+    "clientsTitle": "Clients"
+  },
+  "resume": {
+    "title": "Resume",
+    "education": "Education",
+    "experience": "Experience",
+    "skillsTitle": "My Skills",
+    "languagesTitle": "Languages"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "filterAll": "All",
+    "filterWebDesign": "Web design",
+    "filterApplications": "Applications",
+    "filterWebDev": "Web development",
+    "selectCategory": "Select category"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Insights, experiences, and thoughts on development"
+  },
+  "contact": {
+    "title": "Contact",
+    "formTitle": "Contact Form",
+    "fullName": "Full name",
+    "emailAddress": "Email address",
+    "yourMessage": "Your Message",
+    "sendMessage": "Send Message"
+  }
+}

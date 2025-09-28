@@ -1,0 +1,70 @@
+{
+  "name": "مكرم بن رحومة",
+  "title": "مطور ويب وتطبيقات الجوال",
+  "showContacts": "إظهار جهات الاتصال",
+  "hideContacts": "إخفاء جهات الاتصال",
+  "email": "البريد الإلكتروني",
+  "phone": "الهاتف",
+  "birthday": "تاريخ الميلاد",
+  "location": "الموقع",
+  "nav": {
+    "about": "نبذة عني",
+    "resume": "السيرة الذاتية",
+    "portfolio": "أعمالي",
+    "blog": "المدونة",
+    "contact": "اتصل بي"
+  },
+  "about": {
+    "title": "نبذة عني",
+    "description1": "أنا مطور Full Stack و Mobile متحمس وموجه نحو النتائج مع أكثر من 1.5 سنة من الخبرة العملية في بناء تطبيقات الويب والجوال باستخدام Angular و Spring Boot و Flutter. كما أتخصص في تصميم UI/UX باستخدام Figma و Adobe XD، من الإطارات الأولية إلى المنتجات الوظيفية بالكامل.",
+    "description2": "أنا حاليًا متاح للعمل وأبحث بنشاط عن فرص جديدة في ألمانيا، ويفضل أن يكون ذلك ضمن فريق يركز على الحلول القابلة للتطوير والمتمحورة حول المستخدم حيث يمكنني النمو كمطور ومصمم.",
+    "serviceTitle": "ما أقوم به",
+    "services": {
+      "webDev": {
+        "title": "تطوير الويب Full Stack",
+        "description": "بناء تطبيقات قابلة للتطوير وآمنة باستخدام Angular و Spring Boot و PostgreSQL."
+      },
+      "mobileDev": {
+        "title": "تطوير تطبيقات الجوال",
+        "description": "تطوير تطبيقات متعددة المنصات باستخدام Flutter و Firebase وهندسة MVVM."
+      },
+      "uiux": {
+        "title": "تصميم UI/UX",
+        "description": "إنشاء نماذج عالية الدقة وتصاميم متمحورة حول المستخدم باستخدام Figma."
+      },
+      "wordpress": {
+        "title": "تطوير WordPress",
+        "description": "بناء وتخصيص مواقع ويب سريعة ومحسنة لمحركات البحث للشركات باستخدام WordPress."
+      }
+    },
+    "testimonialsTitle": "الشهادات",
+    "clientsTitle": "العملاء"
+  },
+  "resume": {
+    "title": "السيرة الذاتية",
+    "education": "التعليم",
+    "experience": "الخبرة",
+    "skillsTitle": "مهاراتي",
+    "languagesTitle": "اللغات"
+  },
+  "portfolio": {
+    "title": "أعمالي",
+    "filterAll": "الكل",
+    "filterWebDesign": "تصميم الويب",
+    "filterApplications": "التطبيقات",
+    "filterWebDev": "تطوير الويب",
+    "selectCategory": "اختر فئة"
+  },
+  "blog": {
+    "title": "المدونة",
+    "subtitle": "رؤى وخبرات وأفكار حول التطوير"
+  },
+  "contact": {
+    "title": "اتصل بي",
+    "formTitle": "نموذج الاتصال",
+    "fullName": "الاسم الكامل",
+    "emailAddress": "عنوان البريد الإلكتروني",
+    "yourMessage": "رسالتك",
+    "sendMessage": "إرسال الرسالة"
+  }
+}
