@@ -1,7 +1,11 @@
-# Private CV files — never publish
-Makram_Ben_Rhouma_CV_FR.pdf
-Makram_Ben_Rhouma_Resume_EN.pdf
-
-# OS / editor noise
+﻿# OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Temp CV extracts
+cv_fr.txt
+cv_en.txt
+
+# Local reference
+maquette.png
+_tmp_*

@@ -1,878 +1,361 @@
-"use strict";
+/**
+ * script.js — Makram Ben Rhouma portfolio
+ * Handles navigation, scroll spy, reveals, counters, filters, modals, form, and UI behaviors.
+ */
+(function () {
+  'use strict';
 
-/* ==========================================================
-   Helpers & global state
-========================================================== */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body;
 
-const body = document.body;
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const i18n = window.i18n;
+  function qs(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function qsa(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
-body.classList.add("js-ready");
+  /* Header / nav */
+  var header = qs('[data-header]');
+  var navToggle = qs('[data-nav-toggle]');
+  var navMenu = qs('[data-nav-menu]');
+  var navLinks = qsa('[data-nav-link]');
 
-const t = (key, fallback) => (i18n ? i18n.t(key, fallback) : fallback || key);
-
-const rafThrottle = (fn) => {
-  let frame = null;
-  return (...args) => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      fn(...args);
-    });
-  };
-};
-
-const escapeHtml = (value) =>
-  String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-
-/* ==========================================================
-   Navigation
-========================================================== */
-
-const pages = Array.from(document.querySelectorAll("[data-page]"));
-const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
-const navbarLinks = Array.from(document.querySelectorAll(".navbar-link"));
-const navbarList = document.querySelector(".navbar-list");
-const navIndicator = document.querySelector(".nav-indicator");
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-function moveNavIndicator() {
-  if (!navIndicator || !navbarList) return;
-  const active = navbarList.querySelector(".navbar-link.active");
-  if (!active) return;
-
-  navIndicator.style.width = `${active.offsetWidth}px`;
-  navIndicator.style.height = `${active.offsetHeight}px`;
-  navIndicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
-}
-
-function closeSidebar() {
-  if (!sidebar) return;
-  sidebar.classList.remove("active");
-  if (sidebarBtn) sidebarBtn.setAttribute("aria-expanded", "false");
-  if (i18n) i18n.syncSidebarLabel();
-}
-
-function activatePage(target, options) {
-  const config = options || {};
-  const page = pages.find((item) => item.dataset.page === target);
-  if (!page) return;
-
-  pages.forEach((item) => item.classList.toggle("active", item === page));
-
-  navbarLinks.forEach((link) => {
-    const active = link.dataset.target === target;
-    link.classList.toggle("active", active);
-    if (active) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  moveNavIndicator();
-  closeSidebar();
-
-  if (config.scroll !== false) {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  function setHeaderState() {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 20);
   }
 
-  window.setTimeout(revealInView, 140);
-}
+  function closeMenu() {
+    if (!navMenu || !navToggle) return;
+    navMenu.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    body.classList.remove('menu-open');
+  }
 
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => activatePage(link.dataset.target));
-});
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', function () {
+      var open = navMenu.classList.toggle('open');
+      navToggle.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.classList.toggle('menu-open', open);
+    });
+    navLinks.forEach(function (l) { l.addEventListener('click', closeMenu); });
+    document.addEventListener('click', function (e) {
+      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  }
 
-if (sidebarBtn) {
-  sidebarBtn.addEventListener("click", () => {
-    if (!sidebar) return;
-    sidebar.classList.toggle("active");
-    sidebarBtn.setAttribute("aria-expanded", String(sidebar.classList.contains("active")));
-    if (i18n) i18n.syncSidebarLabel();
+  window.addEventListener('scroll', setHeaderState, { passive: true });
+  setHeaderState();
+
+  /* Scroll progress */
+  var progress = qs('[data-scroll-progress]');
+  function updateProgress() {
+    if (!progress) return;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  /* Back to top */
+  var backTop = qs('[data-back-to-top]');
+  function updateBackTop() {
+    if (!backTop) return;
+    backTop.classList.toggle('visible', window.scrollY > 500);
+  }
+  window.addEventListener('scroll', updateBackTop, { passive: true });
+  if (backTop) backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+  /* Smooth scroll for in-page anchors */
+  qsa('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = qs(id);
+      if (!target) return;
+      e.preventDefault();
+      var offset = (header ? header.offsetHeight : 0) + 16;
+      var top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      history.pushState(null, '', id);
+    });
   });
-}
 
-/* ==========================================================
-   Reveal on scroll
-========================================================== */
+  /* Scroll spy */
+  var sections = qsa('section[id]');
+  var spyObserver = null;
+  function setActiveLink(id) {
+    navLinks.forEach(function (l) {
+      var active = l.getAttribute('data-section') === id;
+      l.classList.toggle('active', active);
+      if (active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActiveLink(entry.target.id);
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (s) { spyObserver.observe(s); });
+  }
 
-const revealElements = Array.from(document.querySelectorAll("[data-reveal]"));
-let revealObserver = null;
-
-function revealInView() {
-  if (!revealObserver) return;
-  const limit = window.innerHeight * 0.94;
-  revealElements.forEach((element) => {
-    if (element.classList.contains("is-revealed")) return;
-    const rect = element.getBoundingClientRect();
-    if (rect.top < limit && rect.bottom > -40) {
-      element.classList.add("is-revealed");
-      revealObserver.unobserve(element);
-    }
-  });
-}
-
-if ("IntersectionObserver" in window && !reduceMotion) {
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
+  /* Reveal animations */
+  var reveals = qsa('[data-reveal]');
+  if (reduceMotion) {
+    reveals.forEach(function (el) { el.classList.add('revealed'); });
+  } else if ('IntersectionObserver' in window) {
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-revealed");
-          revealObserver.unobserve(entry.target);
+          entry.target.classList.add('revealed');
+          revealObs.unobserve(entry.target);
         }
       });
-    },
-    { threshold: 0.06, rootMargin: "0px 0px -36px 0px" }
-  );
-  revealElements.forEach((element) => revealObserver.observe(element));
-} else {
-  revealElements.forEach((element) => element.classList.add("is-revealed"));
-}
-
-/* ==========================================================
-   Counters
-========================================================== */
-
-const counters = Array.from(document.querySelectorAll("[data-counter]"));
-
-function animateCounter(element) {
-  if (element.dataset.counted === "true") return;
-  element.dataset.counted = "true";
-
-  const target = Number(element.dataset.counter) || 0;
-  if (reduceMotion) {
-    element.textContent = String(target);
-    return;
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { revealObs.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('revealed'); });
   }
 
-  const duration = 1500;
-  const start = performance.now();
-
-  const step = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    element.textContent = String(Math.round(target * eased));
-    if (progress < 1) requestAnimationFrame(step);
-  };
-
-  requestAnimationFrame(step);
-}
-
-if ("IntersectionObserver" in window) {
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
+  /* Counters - HTML already has final values; animate from 0 when visible */
+  var counters = qsa('[data-counter]');
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-counter'), 10) || 0;
+    if (reduceMotion) { el.textContent = String(target); return; }
+    var duration = 1400;
+    var start = 0;
+    var startTime = null;
+    el.textContent = '0';
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      var p = Math.min((ts - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.floor(eased * (target - start) + start));
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = String(target);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var counterObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
+          counterObs.unobserve(entry.target);
         }
       });
-    },
-    { threshold: 0.5 }
-  );
-  counters.forEach((counter) => counterObserver.observe(counter));
-} else {
-  counters.forEach(animateCounter);
-}
-
-/* ==========================================================
-   Typing roles
-========================================================== */
-
-const typingElement = document.querySelector("[data-typing]");
-const ROLES = {
-  en: ["Full Stack Developer", "DevOps Engineer", "Flutter Developer", "UI/UX Designer"],
-  fr: ["Développeur Full Stack", "Ingénieur DevOps", "Développeur Flutter", "Designer UI/UX"],
-  de: ["Full-Stack-Entwickler", "DevOps-Engineer", "Flutter-Entwickler", "UI/UX-Designer"]
-};
-
-let typingTimer = null;
-
-function stopTyping() {
-  if (typingTimer) {
-    clearTimeout(typingTimer);
-    typingTimer = null;
-  }
-}
-
-function startTyping() {
-  if (!typingElement) return;
-  stopTyping();
-
-  const lang = i18n ? i18n.getLanguage() : "en";
-  const roles = ROLES[lang] || ROLES.en;
-
-  if (reduceMotion) {
-    typingElement.textContent = roles[0];
-    return;
+    }, { threshold: 0.5 });
+    counters.forEach(function (c) { counterObs.observe(c); });
+  } else {
+    counters.forEach(function (c) { c.textContent = c.getAttribute('data-counter'); });
   }
 
-  let roleIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
+  /* Portfolio filters */
+  var filterBtns = qsa('[data-filter]');
+  function getProjectCards() { return qsa('[data-project-card]'); }
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      getProjectCards().forEach(function (card) {
+        var cat = card.getAttribute('data-category');
+        var show = filter === 'all' || cat === filter;
+        card.classList.toggle('hidden', !show);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
 
-  const tick = () => {
-    const role = roles[roleIndex % roles.length];
+  /* Modals */
+  var projectModal = qs('[data-project-modal]');
+  var blogModal = qs('[data-blog-modal]');
+  var lastFocus = null;
 
-    if (!deleting) {
-      charIndex += 1;
-      typingElement.textContent = role.slice(0, charIndex);
-      if (charIndex >= role.length) {
-        deleting = true;
-        typingTimer = window.setTimeout(tick, 1900);
+  function openModal(modal) {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    body.classList.add('modal-open');
+    var close = modal.querySelector('[data-modal-close]');
+    if (close) close.focus();
+  }
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!qsa('.modal.open').length) body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  qsa('[data-modal-close]').forEach(function (el) {
+    el.addEventListener('click', function () { closeModal(el.closest('.modal')); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') qsa('.modal.open').forEach(closeModal);
+  });
+
+  /* Project modal */
+  function getI18n() { return window.i18n; }
+
+  function openProject(id) {
+    var i18n = getI18n();
+    var t = i18n ? i18n.t : function (k, f) { return f || k; };
+    var lang = i18n ? i18n.getLanguage() : 'fr';
+    var data = (i18n && i18n.translations && i18n.translations[lang] && i18n.translations[lang].projects && i18n.translations[lang].projects[id]) || {};
+    var fallback = (i18n && i18n.translations && i18n.translations.fr && i18n.translations.fr.projects && i18n.translations.fr.projects[id]) || {};
+    function val(k) { return data[k] !== undefined ? data[k] : fallback[k]; }
+
+    var card = qs('[data-project-id="' + id + '"]');
+    var imgEl = card ? card.querySelector('.project-media img') : null;
+    var coverEl = card ? card.querySelector('.project-cover') : null;
+    var media = qs('[data-modal-media]', projectModal);
+    var kicker = qs('[data-modal-kicker]', projectModal);
+    var title = qs('[data-modal-title]', projectModal);
+    var desc = qs('[data-modal-desc]', projectModal);
+    var role = qs('[data-modal-role]', projectModal);
+    var stack = qs('[data-modal-stack]', projectModal);
+    var highlights = qs('[data-modal-highlights]', projectModal);
+    var actions = qs('[data-modal-actions]', projectModal);
+
+    if (media) {
+      media.innerHTML = '';
+      if (imgEl) {
+        var img = document.createElement('img');
+        img.src = imgEl.getAttribute('src');
+        img.alt = imgEl.getAttribute('alt') || '';
+        img.loading = 'lazy';
+        media.appendChild(img);
+      } else if (coverEl) {
+        var clone = coverEl.cloneNode(true);
+        clone.style.minHeight = '280px';
+        media.appendChild(clone);
+      }
+    }
+    if (kicker) kicker.textContent = val('category') || '';
+    var cardTitle = card ? (card.querySelector('.project-title') ? card.querySelector('.project-title').textContent : id) : id;
+    if (title) title.textContent = cardTitle;
+    if (desc) desc.textContent = val('description') || '';
+    if (role) role.textContent = val('role') || '';
+    if (stack) {
+      stack.innerHTML = '';
+      var stackArr = val('stack') || [];
+      stackArr.forEach(function (s) { var sp = document.createElement('span'); sp.className = 'tag'; sp.textContent = s; stack.appendChild(sp); });
+    }
+    if (highlights) {
+      highlights.innerHTML = '';
+      var hl = val('highlights') || [];
+      hl.forEach(function (h) { var li = document.createElement('li'); li.textContent = h; highlights.appendChild(li); });
+    }
+    if (actions) {
+      actions.innerHTML = '';
+      var link = val('link');
+      if (link) {
+        var a = document.createElement('a');
+        a.className = 'btn btn-primary btn-sm';
+        a.href = link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.innerHTML = '<span>' + (lang === 'fr' ? 'Visiter le site' : lang === 'de' ? 'Website besuchen' : 'Visit site') + '</span><ion-icon name="open-outline"></ion-icon>';
+        actions.appendChild(a);
+      }
+    }
+    openModal(projectModal);
+  }
+
+  // Project card bindings handled by delegation below.
+
+  /* Blog modal */
+  qsa('[data-blog-item]').forEach(function (item) {
+    item.addEventListener('click', function (e) {
+      e.preventDefault();
+      var img = item.querySelector('[data-blog-img]');
+      var title = item.querySelector('[data-blog-title]');
+      var content = item.querySelector('[data-blog-content]');
+      var date = item.querySelector('[data-blog-date]');
+      var cat = item.querySelector('.blog-cat-badge');
+      var media = qs('[data-blog-modal-media]', blogModal);
+      var meta = qs('[data-blog-modal-meta]', blogModal);
+      var ttl = qs('[data-blog-modal-title]', blogModal);
+      var bodyEl = qs('[data-blog-modal-content]', blogModal);
+      if (media) { media.innerHTML = ''; if (img) { var im = document.createElement('img'); im.src = img.src; im.alt = img.alt || ''; media.appendChild(im); } }
+      if (meta) meta.textContent = (cat ? cat.textContent : '') + (date ? ' · ' + date.textContent : '');
+      if (ttl) ttl.textContent = title ? title.textContent : '';
+      if (bodyEl) bodyEl.innerHTML = content ? content.innerHTML : '';
+      openModal(blogModal);
+    });
+  });
+
+  /* Contact form */
+  var form = qs('[data-form]');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var status = qs('[data-form-status]', form);
+      var btn = qs('[data-form-btn]', form);
+      var i18n = getI18n();
+      var t = i18n ? i18n.t : function (k, f) { return f || k; };
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        if (status) { status.textContent = t('actions.error'); status.className = 'form-status error'; }
         return;
       }
-      typingTimer = window.setTimeout(tick, 68);
-      return;
-    }
-
-    charIndex -= 1;
-    typingElement.textContent = role.slice(0, charIndex);
-    if (charIndex <= 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      typingTimer = window.setTimeout(tick, 320);
-      return;
-    }
-    typingTimer = window.setTimeout(tick, 32);
-  };
-
-  tick();
-}
-
-startTyping();
-
-/* ==========================================================
-   Pointer effects
-========================================================== */
-
-const cursorGlow = document.querySelector("[data-cursor-glow]");
-let glowTargetX = 0;
-let glowTargetY = 0;
-let glowX = 0;
-let glowY = 0;
-let glowFrame = null;
-
-function animateGlow() {
-  glowX += (glowTargetX - glowX) * 0.16;
-  glowY += (glowTargetY - glowY) * 0.16;
-
-  if (cursorGlow) {
-    cursorGlow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
+      var data = new FormData(form);
+      if (btn) { btn.disabled = true; btn.querySelector('span').textContent = t('actions.sending'); }
+      if (status) { status.textContent = ''; status.className = 'form-status'; }
+      fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (r.ok) {
+            form.reset();
+            if (status) { status.textContent = t('actions.sent'); status.className = 'form-status success'; }
+          } else { throw new Error('fail'); }
+        })
+        .catch(function () {
+          if (status) { status.textContent = t('actions.error'); status.className = 'form-status error'; }
+        })
+        .finally(function () {
+          if (btn) { btn.disabled = false; btn.querySelector('span').textContent = t('actions.send'); }
+        });
+    });
   }
 
-  if (Math.abs(glowTargetX - glowX) > 0.5 || Math.abs(glowTargetY - glowY) > 0.5) {
-    glowFrame = requestAnimationFrame(animateGlow);
-  } else {
-    glowFrame = null;
-  }
-}
+  /* Year */
+  var yearEl = qs('[data-year]');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-document.addEventListener(
-  "pointermove",
-  (event) => {
-    body.classList.add("has-pointer");
-
-    glowTargetX = event.clientX;
-    glowTargetY = event.clientY;
-    if (cursorGlow && !glowFrame && !reduceMotion) {
-      glowFrame = requestAnimationFrame(animateGlow);
-    }
-
-    const card = event.target.closest(".spotlight");
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-  },
-  { passive: true }
-);
-
-/* ==========================================================
-   Scroll progress, back to top, clock, year
-========================================================== */
-
-const scrollProgress = document.querySelector("[data-scroll-progress]");
-const backTopButtons = Array.from(document.querySelectorAll("[data-back-top]"));
-const backTopFab = document.querySelector(".back-top-fab");
-
-const onScroll = rafThrottle(() => {
-  const top = window.scrollY;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const ratio = max > 0 ? Math.min(top / max, 1) : 0;
-
-  if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio})`;
-  if (backTopFab) backTopFab.classList.toggle("show", top > 520);
-});
-
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-backTopButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  });
-});
-
-function updateClock() {
-  const time = new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Africa/Tunis"
-  }).format(new Date());
-
-  document.querySelectorAll("[data-local-time]").forEach((element) => {
-    element.textContent = time;
-  });
-}
-
-updateClock();
-window.setInterval(updateClock, 30000);
-
-document.querySelectorAll("[data-year]").forEach((element) => {
-  element.textContent = String(new Date().getFullYear());
-});
-
-/* ==========================================================
-   Portfolio filtering
-========================================================== */
-
-const filterButtons = Array.from(document.querySelectorAll("[data-filter-btn]"));
-const filterItems = Array.from(document.querySelectorAll("[data-filter-item]"));
-const selectItems = Array.from(document.querySelectorAll("[data-select-item]"));
-const filterSelect = document.querySelector("[data-filter-select]");
-const selectList = document.querySelector(".select-list");
-const selectValue = document.querySelector("[data-select-value]");
-let currentFilter = "all";
-
-function closeFilterSelect() {
-  if (!selectList || !filterSelect) return;
-  selectList.classList.remove("active");
-  filterSelect.classList.remove("active");
-  filterSelect.setAttribute("aria-expanded", "false");
-}
-
-function updateSelectValue(category) {
-  if (!selectValue) return;
-  const source = filterButtons.find((button) => button.dataset.filter === category) || filterButtons[0];
-  if (source) selectValue.textContent = source.textContent.trim();
-}
-
-function applyFilter(category) {
-  currentFilter = category || "all";
-
-  filterItems.forEach((item) => {
-    const visible = currentFilter === "all" || item.dataset.category === currentFilter;
-    item.classList.toggle("is-hidden", !visible);
-  });
-
-  filterButtons.forEach((button) => {
-    button.classList.toggle("active", button.dataset.filter === currentFilter);
-  });
-
-  selectItems.forEach((button) => {
-    button.classList.toggle("active", button.dataset.filter === currentFilter);
-  });
-
-  updateSelectValue(currentFilter);
-  closeFilterSelect();
-}
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => applyFilter(button.dataset.filter));
-});
-
-selectItems.forEach((button) => {
-  button.addEventListener("click", () => applyFilter(button.dataset.filter));
-});
-
-if (filterSelect && selectList) {
-  filterSelect.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const active = selectList.classList.toggle("active");
-    filterSelect.classList.toggle("active", active);
-    filterSelect.setAttribute("aria-expanded", String(active));
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!selectList.contains(event.target) && !filterSelect.contains(event.target)) {
-      closeFilterSelect();
+  /* Re-render on language change for open modals */
+  document.addEventListener('languageChanged', function () {
+    // update active nav label etc handled by i18n; refresh modal if open
+    var openProjectModal = projectModal && projectModal.classList.contains('open');
+    if (openProjectModal) {
+      var titleEl = qs('[data-modal-title]', projectModal);
+      // find id by matching title? easier to store current
     }
   });
-}
 
-applyFilter("all");
-
-/* ==========================================================
-   Projects data & modal
-========================================================== */
-
-const PROJECT_DATA = {
-  taktak: {
-    year: "2026",
-    stack: ["Angular 17", "Spring Boot 3.5", "PostgreSQL", "Stripe", "Docker", "Vault"],
-    cover: "cover--taktak",
-    mono: "T",
-    sub: "Delivery OS"
-  },
-  "cv-studio": {
-    year: "2026",
-    stack: ["Python", "FastAPI", "Gemini", "OCR", "PostgreSQL", "Puppeteer"],
-    cover: "cover--ai",
-    mono: "AI",
-    sub: "CV Studio"
-  },
-  "beekids-web": {
-    year: "2024",
-    image: "./assets/images/beekids-web.webp",
-    stack: ["Angular 17", "NgRx", "Spring Boot", "LiveKit", "Kafka", "Docker"]
-  },
-  "beekids-mobile": {
-    year: "2024",
-    image: "./assets/images/project-2.png",
-    stack: ["Flutter", "Dart", "Firebase", "LiveKit", "MVVM"]
-  },
-  "beehive-lodge": {
-    year: "2025",
-    image: "./assets/images/project-4.png",
-    stack: ["Flutter", "Firebase", "MVVM", "Google Play"]
-  },
-  stockhive: {
-    year: "2025",
-    image: "./assets/images/StockHive.webp",
-    stack: ["Flutter", "WebSocket", "Docker", "MVVM"]
-  },
-  dsms: {
-    year: "2024",
-    image: "./assets/images/DSMS.webp",
-    stack: ["Angular", "NgRx", "Jasmine", "TypeScript"]
-  },
-  "find-me": {
-    year: "2024",
-    stack: ["Angular", "Spring Boot", "AI/ML", "NgRx"],
-    cover: "cover--findme",
-    mono: "FM",
-    sub: "AI recruitment"
-  },
-  "beekids-design": {
-    year: "2024",
-    image: "./assets/images/BeekidsAdmin.webp",
-    stack: ["Figma", "Design system", "UI/UX"]
-  },
-  "beehive-lodge-ui": {
-    year: "2025",
-    image: "./assets/images/BeehiveLodge.webp",
-    stack: ["Figma", "Mobile UI", "Prototype"]
-  },
-  "beekids-mobile-ui": {
-    year: "2024",
-    image: "./assets/images/beekids-mobile-ui.webp",
-    stack: ["Figma", "Mobile UI", "UI/UX"]
+  // Store current project id for language refresh
+  var currentProjectId = null;
+  var _openProject = openProject;
+  openProject = function (id) { currentProjectId = id; _openProject(id); };
+  // Event delegation for project cards (survives DOM changes)
+  var projectsGrid = qs('[data-projects-grid]');
+  if (projectsGrid) {
+    projectsGrid.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-open-project]');
+      if (btn) { e.preventDefault(); e.stopPropagation(); openProject(btn.getAttribute('data-open-project')); return; }
+      var card = e.target.closest('[data-project-card]');
+      if (card && !e.target.closest('a')) { var id = card.getAttribute('data-project-id'); if (id) openProject(id); }
+    });
+    projectsGrid.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var card = e.target.closest('[data-project-card]');
+      if (card) { var id = card.getAttribute('data-project-id'); if (id) openProject(id); }
+    });
   }
-};
-
-const projectModal = document.querySelector("[data-project-modal]");
-const projectOverlay = document.querySelector("[data-project-overlay]");
-const projectClose = document.querySelector("[data-project-close]");
-const projectModalImg = document.querySelector("[data-project-img]");
-const projectModalCover = document.querySelector("[data-project-cover]");
-const projectCoverMono = document.querySelector("[data-project-cover-mono]");
-const projectCoverSub = document.querySelector("[data-project-cover-sub]");
-const projectTitleEl = document.querySelector("[data-project-title]");
-const projectCategoryEl = document.querySelector("[data-project-category]");
-const projectYearEl = document.querySelector("[data-project-year]");
-const projectDescEl = document.querySelector("[data-project-description]");
-const projectHighlightsEl = document.querySelector("[data-project-highlights]");
-const projectStackEl = document.querySelector("[data-project-stack]");
-const projectLinkEl = document.querySelector("[data-project-link]");
-
-let activeProjectId = null;
-let lastFocused = null;
-
-function renderProject(id) {
-  const data = PROJECT_DATA[id];
-  if (!data || !projectModal) return;
-
-  activeProjectId = id;
-  const card = document.querySelector(`[data-project-open][data-project-id="${id}"]`);
-  const copy = i18n ? i18n.getValue(`projects.${id}`) : null;
-  const title = card ? card.querySelector(".project-title").textContent.trim() : id;
-
-  if (projectTitleEl) projectTitleEl.textContent = title;
-  if (projectCategoryEl) {
-    projectCategoryEl.textContent =
-      (copy && copy.category) ||
-      (card && card.querySelector(".project-category").textContent.trim()) ||
-      "";
-  }
-  if (projectYearEl) projectYearEl.textContent = data.year || "";
-  if (projectDescEl) {
-    projectDescEl.textContent = (copy && copy.description) || "";
-    projectDescEl.style.display = copy && copy.description ? "" : "none";
-  }
-
-  if (projectHighlightsEl) {
-    const highlights = copy && Array.isArray(copy.highlights) ? copy.highlights : [];
-    projectHighlightsEl.innerHTML = highlights
-      .map((item) => `<li>${escapeHtml(item)}</li>`)
-      .join("");
-    projectHighlightsEl.style.display = highlights.length ? "" : "none";
-  }
-
-  if (projectStackEl) {
-    projectStackEl.innerHTML = (data.stack || [])
-      .map((item) => `<span class="chip">${escapeHtml(item)}</span>`)
-      .join("");
-  }
-
-  if (projectModalImg && projectModalCover) {
-    if (data.image) {
-      projectModalImg.hidden = false;
-      projectModalImg.src = data.image;
-      projectModalImg.alt = `${title} preview`;
-      projectModalCover.hidden = true;
-    } else {
-      projectModalImg.hidden = true;
-      projectModalImg.removeAttribute("src");
-      projectModalImg.alt = "";
-      projectModalCover.hidden = false;
-      projectModalCover.className = `project-modal-cover ${data.cover || ""}`.trim();
-      if (projectCoverMono) projectCoverMono.textContent = data.mono || "";
-      if (projectCoverSub) projectCoverSub.textContent = data.sub || "";
-    }
-  }
-
-  if (projectLinkEl) {
-    if (data.link) {
-      projectLinkEl.hidden = false;
-      projectLinkEl.href = data.link;
-    } else {
-      projectLinkEl.hidden = true;
-      projectLinkEl.href = "https://github.com/makram-rhouma";
-    }
-  }
-}
-
-/* ==========================================================
-   Modals — shared behaviour
-========================================================== */
-
-const allModalContainers = Array.from(
-  document.querySelectorAll("[data-modal-container], [data-project-modal], [data-blog-modal-container]")
-);
-
-function openModal(container, focusTarget) {
-  if (!container) return;
-  allModalContainers.forEach((item) => item.classList.remove("active"));
-  lastFocused = document.activeElement;
-  container.classList.add("active");
-  body.classList.add("modal-open");
-
-  const target = focusTarget || container.querySelector(".modal-close-btn");
-  if (target) {
-    window.setTimeout(() => target.focus({ preventScroll: true }), 60);
-  }
-}
-
-function closeModal(container) {
-  if (!container) return;
-  container.classList.remove("active");
-  if (!allModalContainers.some((item) => item.classList.contains("active"))) {
-    body.classList.remove("modal-open");
-  }
-  if (lastFocused && typeof lastFocused.focus === "function") {
-    lastFocused.focus({ preventScroll: true });
-  }
-}
-
-function closeAllModals() {
-  allModalContainers.forEach((item) => item.classList.remove("active"));
-  body.classList.remove("modal-open");
-}
-
-/* ==========================================================
-   Testimonials modal & carousel
-========================================================== */
-
-const testimonialModal = document.querySelector("[data-modal-container]");
-const testimonialOverlay = document.querySelector("[data-overlay]");
-const testimonialClose = document.querySelector("[data-modal-close-btn]");
-const testimonialModalImg = document.querySelector("[data-modal-img]");
-const testimonialModalTitle = document.querySelector("[data-modal-title]");
-const testimonialModalText = document.querySelector("[data-modal-text]");
-const testimonialCards = Array.from(document.querySelectorAll("[data-testimonials-item]"));
-
-function openTestimonial(card) {
-  if (!testimonialModal) return;
-
-  const avatar = card.querySelector("[data-testimonials-avatar]");
-  const title = card.querySelector("[data-testimonials-title]");
-  const text = card.querySelector("[data-testimonials-text]");
-
-  if (testimonialModalImg && avatar) {
-    testimonialModalImg.src = avatar.src;
-    testimonialModalImg.alt = avatar.alt;
-  }
-  if (testimonialModalTitle && title) testimonialModalTitle.textContent = title.textContent;
-  if (testimonialModalText && text) testimonialModalText.textContent = text.textContent;
-
-  openModal(testimonialModal, testimonialClose);
-}
-
-testimonialCards.forEach((card) => {
-  card.addEventListener("click", () => openTestimonial(card));
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openTestimonial(card);
-    }
+  qsa('[data-project-card]').forEach(function (c) { c.setAttribute('tabindex', '0'); });
+  document.addEventListener('languageChanged', function () {
+    if (currentProjectId && projectModal && projectModal.classList.contains('open')) _openProject(currentProjectId);
   });
-});
-
-if (testimonialClose) testimonialClose.addEventListener("click", () => closeModal(testimonialModal));
-if (testimonialOverlay) testimonialOverlay.addEventListener("click", () => closeModal(testimonialModal));
-
-const testimonialsTrack = document.querySelector("[data-testimonials-track]");
-const testimonialPrev = document.querySelector("[data-testimonial-prev]");
-const testimonialNext = document.querySelector("[data-testimonial-next]");
-
-function scrollTestimonials(direction) {
-  if (!testimonialsTrack) return;
-  const firstItem = testimonialsTrack.querySelector(".testimonials-item");
-  const step = firstItem ? firstItem.offsetWidth + 12 : testimonialsTrack.clientWidth;
-  testimonialsTrack.scrollBy({
-    left: direction * step,
-    behavior: reduceMotion ? "auto" : "smooth"
-  });
-}
-
-if (testimonialPrev) testimonialPrev.addEventListener("click", () => scrollTestimonials(-1));
-if (testimonialNext) testimonialNext.addEventListener("click", () => scrollTestimonials(1));
-
-/* ==========================================================
-   Projects modal
-========================================================== */
-
-document.querySelectorAll("[data-project-open]").forEach((card) => {
-  card.addEventListener("click", (event) => {
-    event.preventDefault();
-    const id = card.dataset.projectId;
-    renderProject(id);
-    openModal(projectModal, projectClose);
-  });
-});
-
-if (projectClose) projectClose.addEventListener("click", () => closeModal(projectModal));
-if (projectOverlay) projectOverlay.addEventListener("click", () => closeModal(projectModal));
-
-/* ==========================================================
-   Blog modal
-========================================================== */
-
-const blogModalContainer = document.querySelector("[data-blog-modal-container]");
-const blogOverlay = document.querySelector("[data-blog-overlay]");
-const blogCloseButtons = Array.from(document.querySelectorAll("[data-blog-modal-close-btn]"));
-const blogCards = Array.from(document.querySelectorAll("[data-blog-item]"));
-
-const blogModalTitle = document.querySelector("[data-blog-modal-title]");
-const blogModalDate = document.querySelector("[data-blog-modal-date]");
-const blogModalImg = document.querySelector("[data-blog-modal-img]");
-const blogModalText = document.querySelector("[data-blog-modal-text]");
-const blogModalCategory = document.querySelector("[data-blog-modal-category]");
-
-function updateShareLinks(title) {
-  const url = encodeURIComponent(window.location.href.split("#")[0]);
-  const encodedTitle = encodeURIComponent(title);
-  const links = {
-    "[data-share-linkedin]": `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
-    "[data-share-twitter]": `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${url}`,
-    "[data-share-facebook]": `https://www.facebook.com/sharer/sharer.php?u=${url}`
-  };
-
-  Object.entries(links).forEach(([selector, href]) => {
-    const element = document.querySelector(selector);
-    if (!element) return;
-    element.href = href;
-    element.target = "_blank";
-    element.rel = "noopener noreferrer";
-  });
-}
-
-function openBlogPost(card) {
-  if (!blogModalContainer) return;
-
-  const title = card.querySelector("[data-blog-title]");
-  const date = card.querySelector("[data-blog-date]");
-  const image = card.querySelector("[data-blog-img]");
-  const content = card.querySelector("[data-blog-content]");
-  const category = card.querySelector(".blog-category");
-  const titleText = title ? title.textContent.trim() : "Blog post";
-
-  if (blogModalTitle) blogModalTitle.textContent = titleText;
-
-  if (blogModalDate && date) {
-    blogModalDate.textContent = date.textContent.trim();
-    if (date.getAttribute("datetime")) {
-      blogModalDate.setAttribute("datetime", date.getAttribute("datetime"));
-    }
-  }
-
-  if (blogModalImg && image) {
-    blogModalImg.src = image.src;
-    blogModalImg.alt = image.alt;
-  }
-
-  if (blogModalText) {
-    blogModalText.innerHTML = content
-      ? content.innerHTML
-      : "<p>Article content will load here.</p>";
-  }
-
-  if (blogModalCategory && category) {
-    const extraClass = Array.from(category.classList).find(
-      (name) => name !== "blog-category"
-    );
-    blogModalCategory.className = `modal-tag${extraClass ? ` ${extraClass}` : ""}`;
-    blogModalCategory.textContent = category.textContent.trim();
-  }
-
-  updateShareLinks(titleText);
-  openModal(blogModalContainer, blogCloseButtons[0]);
-
-  const modal = blogModalContainer.querySelector(".blog-modal");
-  if (modal) modal.scrollTop = 0;
-}
-
-blogCards.forEach((card) => {
-  card.addEventListener("click", (event) => {
-    event.preventDefault();
-    openBlogPost(card);
-  });
-});
-
-blogCloseButtons.forEach((button) => {
-  button.addEventListener("click", () => closeModal(blogModalContainer));
-});
-
-if (blogOverlay) blogOverlay.addEventListener("click", () => closeModal(blogModalContainer));
-
-/* ==========================================================
-   Escape closes everything
-========================================================== */
-
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
-  closeAllModals();
-  closeFilterSelect();
-});
-
-/* ==========================================================
-   Contact form
-========================================================== */
-
-const form = document.querySelector("[data-form]");
-const formBtn = document.querySelector("[data-form-btn]");
-const formStatus = document.querySelector("[data-form-status]");
-let formSending = false;
-
-function setFormButtonLabel(label) {
-  if (!formBtn) return;
-  const span = formBtn.querySelector("[data-form-btn-text]");
-  if (span) span.textContent = label;
-}
-
-if (form) {
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (formSending) return;
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    formSending = true;
-
-    if (formStatus) {
-      formStatus.textContent = "";
-      formStatus.classList.remove("is-success", "is-error");
-    }
-    if (formBtn) formBtn.disabled = true;
-    setFormButtonLabel(t("contact.sending", "Sending…"));
-
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
-      });
-
-      if (!response.ok) throw new Error(`Request failed with ${response.status}`);
-
-      form.reset();
-      if (formStatus) {
-        formStatus.textContent = t(
-          "contact.success",
-          "Thanks! Your message has been sent."
-        );
-        formStatus.classList.add("is-success");
-      }
-    } catch (error) {
-      if (formStatus) {
-        formStatus.textContent = t(
-          "contact.error",
-          "Something went wrong. Please try again or email me directly."
-        );
-        formStatus.classList.add("is-error");
-      }
-    } finally {
-      formSending = false;
-      if (formBtn) formBtn.disabled = false;
-      setFormButtonLabel(t("contact.sendMessage", "Send message"));
-    }
-  });
-}
-
-/* ==========================================================
-   Language changes
-========================================================== */
-
-document.addEventListener("languagechange", () => {
-  updateSelectValue(currentFilter);
-  startTyping();
-
-  if (!formSending) setFormButtonLabel(t("contact.sendMessage", "Send message"));
-
-  if (activeProjectId && projectModal && projectModal.classList.contains("active")) {
-    renderProject(activeProjectId);
-  }
-
-  window.setTimeout(moveNavIndicator, 80);
-});
-
-/* ==========================================================
-   Layout observers
-========================================================== */
-
-const onResize = rafThrottle(() => {
-  moveNavIndicator();
-  revealInView();
-});
-
-window.addEventListener("resize", onResize);
-window.addEventListener("load", moveNavIndicator);
-window.addEventListener("load", revealInView);
-
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(moveNavIndicator);
-}
-
-requestAnimationFrame(moveNavIndicator);
+})();
