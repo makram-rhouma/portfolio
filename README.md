@@ -1,242 +1,110 @@
-# Makram Ben Rhouma - Personal Portfolio
+# Makram Ben Rhouma — Portfolio
 
-![Portfolio Preview](./assets/images/portfolio-preview.png)
+[![Portfolio preview](./assets/images/portfolio-preview.webp)](https://github.com/makram-rhouma/portfolio)
 
-A modern, fully responsive personal portfolio website showcasing my skills as a Full Stack & Mobile Developer. Built with clean HTML5, CSS3, and vanilla JavaScript, featuring a sleek dark theme and smooth animations.
+A modern, fully responsive personal portfolio for **Makram Ben Rhouma**, Full Stack & DevOps Developer with **3+ years of experience** building web, mobile and AI products.
 
-## 🚀 Live Demo
+The site is built with semantic HTML5, modern CSS3 and vanilla JavaScript — no framework, no build step — and ships with a full **English / French / German** language switch.
 
-[View Live Portfolio](https://makram-benrhouma-dev.github.io/portfolio/)
+## ✨ Highlights
 
-## 📋 Table of Contents
+- **12 selected projects** across web, mobile, AI and UI/UX, with detailed case-study modals
+- **Tri-lingual UI** (EN / FR / DE) with persistence, translated project details and live updates
+- **Modern visual system** — glass panels, aurora background, gold/violet/teal accents, Sora + Inter + JetBrains Mono
+- **Motion with intent** — reveal-on-scroll, animated counters, typing roles, spotlight hover, marquees and smooth page transitions
+- **Responsive layout** — sidebar on desktop, compact top bar + bottom navigation on tablet and mobile
+- **Project filtering**, blog reader modals, testimonial modals and a Formspree contact form
+- **Accessibility & SEO aware** — semantic landmarks, keyboard support, reduced-motion support, Open Graph metadata and crawlable links
 
-- [About](#about)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Sections](#sections)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Project Structure](#project-structure)
-- [Customization](#customization)
-- [Contact](#contact)
-- [License](#license)
+## 🛠️ Tech Stack
 
-## 🎯 About
+| Area | Technologies |
+| --- | --- |
+| Frontend | Angular 17+, React, TypeScript, NgRx, SCSS, HTML5, CSS3 |
+| Backend | Java 21, Spring Boot 3.5, Node.js, Python, FastAPI |
+| Mobile | Flutter, Dart, Firebase, MVVM |
+| AI | Gemini, OCR pipelines, ML integrations |
+| DevOps | Docker, Kubernetes, CI/CD, SonarQube, HashiCorp Vault |
+| Design | Figma, design systems, responsive UI/UX |
 
-This portfolio represents my journey as a Full Stack & Mobile Developer with 1.5+ years of experience. It showcases my expertise in:
+## 🌍 Languages
 
-- **Frontend**: Angular, HTML5, CSS3, SCSS, Bootstrap
-- **Backend**: Java, Spring Boot, REST APIs
-- **Mobile**: Flutter, Dart, Firebase
-- **UI/UX**: Figma, Adobe XD, Photoshop
-- **CMS**: WordPress Development
+The interface is available in:
 
-Currently seeking opportunities in Germany to grow as a developer in scalable, user-centered solutions.
+- 🇬🇧 English
+- 🇫🇷 Français
+- 🇩🇪 Deutsch
 
-## ✨ Features
+The selected language is stored in `localStorage` and applied instantly across navigation, project modals, testimonials and form labels.
 
-- **Fully Responsive Design** - Works perfectly on all devices
-- **Modern Dark Theme** - Elegant and professional appearance
-- **Smooth Animations** - CSS transitions and keyframe animations
-- **Interactive Navigation** - Single-page application with smooth scrolling
-- **Contact Form Integration** - Powered by Formspree for direct messaging
-- **Social Media Links** - Direct links to LinkedIn and GitHub
-- **Portfolio Filtering** - Dynamic project filtering by category
-- **Testimonials Carousel** - Client feedback with modal view
-- **Skills Progress Bars** - Visual representation of technical skills
-- **Blog Section** - Professional insights and experiences
-- **SEO Optimized** - Meta tags and semantic HTML structure
+## 🚀 Run Locally
 
-## 🛠️ Technologies Used
-
-- **HTML5** - Semantic markup and structure
-- **CSS3** - Modern styling with custom properties and grid/flexbox
-- **JavaScript (ES6+)** - Interactive functionality and DOM manipulation
-- **Ionicons** - Beautiful icon library
-- **Google Fonts** - Poppins font family
-- **Formspree** - Contact form backend service
-
-## 📄 Sections
-
-### 1. About Me
-- Professional introduction
-- Services offered (Full Stack, Mobile, UI/UX, WordPress)
-- Client testimonials
-- Company logos/clients
-
-### 2. Resume
-- Educational background
-- Professional experience timeline
-- Technical skills with proficiency levels
-- Language proficiencies
-
-### 3. Portfolio
-- Featured projects with filtering
-- Categories: Web Development, Applications, Web Design
-- Project previews with hover effects
-
-### 4. Blog
-- Professional insights
-- Development tips and experiences
-- Career journey articles
-
-### 5. Contact
-- Interactive contact form
-- Location map (Tunis, Tunisia)
-- Direct contact information
-- Social media links
-
-## 🚀 Installation
-
-### Prerequisites
-
-- [Git](https://git-scm.com/downloads) installed on your system
-- A modern web browser
-- Code editor (VS Code recommended)
-
-### Clone the Repository
+No dependencies are required.
 
 ```bash
 # Clone the repository
-git clone https://github.com/Makram-BenRhouma-Dev/portfolio.git
-
-# Navigate to project directory
+git clone https://github.com/makram-rhouma/portfolio.git
 cd portfolio
 
-# Open in your preferred code editor
-code .
-```
-
-### Local Development
-
-Simply open `index.html` in your browser or use a local server:
-
-```bash
-# Using Python (if installed)
+# Start a local server
 python -m http.server 8000
-
-# Using Node.js (if http-server is installed)
-npx http-server
-
-# Using PHP (if installed)
-php -S localhost:8000
 ```
+
+Then open <http://localhost:8000>.
+
+You can also open `index.html` directly, although a local server is recommended for clean asset loading.
 
 ## 📁 Project Structure
 
-```
+```text
 portfolio/
-│
-├── index.html                 # Main HTML file
-├── README.md                 # Project documentation
-│
+├── index.html                  # Single-page markup: about, resume, portfolio, blog, contact + modals
 ├── assets/
 │   ├── css/
-│   │   └── style.css         # Main stylesheet
-│   │
+│   │   └── style.css           # Design system, layout, animations and responsive rules
 │   ├── js/
-│   │   └── script.js         # JavaScript functionality
-│   │
-│   └── images/
-│       ├── my-avatar.png     # Profile picture
-│       ├── logo.ico          # Favicon
-│       ├── project-*.png     # Portfolio project images
-│       ├── blog-*.jpg        # Blog post images
-│       ├── avatar-*.png      # Testimonial avatars
-│       ├── logo-*-color.png  # Client logos
-│       └── icon-*.svg        # Service icons
-│
-└── website-demo-image/       # Demo screenshots
+│   │   ├── i18n.js             # EN/FR/DE translations, persistence and language UI
+│   │   └── script.js           # Navigation, filtering, modals, counters, form and effects
+│   └── images/                 # Optimized project, blog, avatar and client assets (mostly WebP)
+└── README.md
 ```
 
-## 🎨 Customization
+## 🧩 Sections
 
-### Personal Information
+1. **About** — positioning, key numbers, services, impact metrics, testimonials and clients
+2. **Resume** — experience timeline, education, skills, languages and tool stack
+3. **Portfolio** — 12 projects with category filters and case-study modals
+4. **Blog** — four articles with reader modals and share links
+5. **Contact** — direct details, availability, map and Formspree-powered form
 
-1. **Update Profile**: Replace `assets/images/my-avatar.png` with your photo
-2. **Contact Details**: Modify contact information in the sidebar section
-3. **Social Links**: Update LinkedIn and GitHub URLs
-4. **Resume Content**: Edit experience, education, and skills sections
+## 📱 Responsive Breakpoints
 
-### Styling
+- **Small mobile** — up to 380px
+- **Mobile** — up to 580px
+- **Tablet** — up to 767px
+- **Small desktop / tablet landscape** — up to 1023px and 1249px
+- **Desktop** — 1250px and above (sticky sidebar + content column)
 
-The CSS uses custom properties (CSS variables) for easy theming:
+## 🚢 Deployment
 
-```css
-:root {
-  --orange-yellow-crayola: hsl(45, 100%, 72%);
-  --eerie-black-1: hsl(240, 2%, 13%);
-  --white-2: hsl(0, 0%, 98%);
-  /* Modify these values to change the color scheme */
-}
-```
+The site is static and can be deployed to GitHub Pages, Netlify, Vercel or any static host.
 
-### Adding Projects
+For GitHub Pages:
 
-Add new portfolio items in the portfolio section:
+1. Push `main` to `https://github.com/makram-rhouma/portfolio`
+2. Open **Settings → Pages**
+3. Select **Deploy from a branch → main → / (root)**
 
-```html
-<li class="project-item active" data-filter-item data-category="web development">
-  <a href="#">
-    <figure class="project-img">
-      <div class="project-item-icon-box">
-        <ion-icon name="eye-outline"></ion-icon>
-      </div>
-      <img src="./assets/images/your-project.png" alt="Project Name" loading="lazy">
-    </figure>
-    <h3 class="project-title">Your Project Name</h3>
-    <p class="project-category">Web development</p>
-  </a>
-</li>
-```
-
-## 📱 Responsive Design
-
-The portfolio is fully responsive with breakpoints at:
-- **Mobile**: < 450px
-- **Tablet**: 450px - 768px
-- **Desktop**: 768px - 1024px
-- **Large Desktop**: > 1024px
-
-## 🔧 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## 📈 Performance Features
-
-- **Lazy Loading**: Images load only when needed
-- **Optimized Assets**: Compressed images and minified code
-- **Smooth Scrolling**: Enhanced user experience
-- **Fast Loading**: Minimal dependencies
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/Makram-BenRhouma-Dev/portfolio/issues).
-
-## 📞 Contact
+## 📬 Contact
 
 **Makram Ben Rhouma**
+
 - Email: [makram.benrhouma@gmail.com](mailto:makram.benrhouma@gmail.com)
+- Phone: [+216 29 290 967](tel:+21629290967)
 - LinkedIn: [Makrem Ben Rhouma](https://www.linkedin.com/in/makrem-ben-rhouma-201840204/)
-- GitHub: [@Makram-BenRhouma-Dev](https://github.com/Makram-BenRhouma-Dev)
-- Location: Tunis, Tunisia
+- GitHub: [@makram-rhouma](https://github.com/makram-rhouma)
+- Location: Tunis, Tunisia · Open to opportunities in Germany and remote
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Design inspiration from modern portfolio trends
-- Icons by [Ionicons](https://ionic.io/ionicons)
-- Fonts by [Google Fonts](https://fonts.google.com/)
-- Form handling by [Formspree](https://formspree.io/)
-
----
-
-⭐ **If you found this portfolio helpful, please give it a star!** ⭐
-
-*Currently open to work and seeking opportunities in Germany. Let's connect!*
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

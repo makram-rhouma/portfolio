@@ -5,1246 +5,1758 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Makram Ben Rhouma Portfolio</title>
 
-  <!--
-    - favicon
-  -->
+  <title>Makram Ben Rhouma — Full Stack & DevOps Developer</title>
+  <meta name="description"
+    content="Portfolio of Makram Ben Rhouma, Full Stack & DevOps Developer. 3+ years building scalable web, mobile and AI products with Angular, React, Spring Boot, Flutter, Python and Docker.">
+  <meta name="author" content="Makram Ben Rhouma">
+  <meta name="keywords"
+    content="Makram Ben Rhouma, Full Stack Developer, DevOps, Angular, React, Spring Boot, Flutter, Python, FastAPI, Docker, Kubernetes, AI, Tunis, Germany">
+  <meta name="theme-color" content="#080a0f">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Makram Ben Rhouma — Full Stack & DevOps Developer">
+  <meta property="og:description"
+    content="3+ years shipping web, mobile and AI products from UI/UX design to production deployment.">
+  <meta property="og:image" content="https://makram-rhouma.github.io/portfolio/assets/images/portfolio-preview.webp">
+  <meta property="og:url" content="https://makram-rhouma.github.io/portfolio/">
+  <meta property="og:site_name" content="Makram Ben Rhouma — Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Makram Ben Rhouma — Full Stack & DevOps Developer">
+  <meta name="twitter:description"
+    content="3+ years shipping web, mobile and AI products from UI/UX design to production deployment.">
+  <meta name="twitter:image" content="https://makram-rhouma.github.io/portfolio/assets/images/portfolio-preview.webp">
+  <link rel="canonical" href="https://makram-rhouma.github.io/portfolio/">
+
+  <!-- Favicon -->
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 <body>
 
-  <!--
-    - #MAIN
-  -->
+  <!-- Ambient background -->
+  <div class="page-bg" aria-hidden="true">
+    <span class="bg-orb orb-1"></span>
+    <span class="bg-orb orb-2"></span>
+    <span class="bg-orb orb-3"></span>
+    <span class="bg-grid"></span>
+    <span class="bg-noise"></span>
+  </div>
 
-  <main>
+  <div class="cursor-glow" data-cursor-glow aria-hidden="true"></div>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
-    <!--
-      - #SIDEBAR
-    -->
+  <main class="layout">
 
-    <aside class="sidebar" data-sidebar>
+    <!-- ==========================================================
+         SIDEBAR
+    =========================================================== -->
+    <aside class="sidebar panel" data-sidebar>
+      <span class="sidebar-halo" aria-hidden="true"></span>
 
       <div class="sidebar-info">
-
         <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" width="160">
+          <img src="./assets/images/my-avatar.png" alt="Portrait of Makram Ben Rhouma" width="160" height="160">
+          <span class="status-dot" title="Available for work"></span>
         </figure>
 
         <div class="info-content">
-          <h1 class="name" title="Makram Ben Rhouma" data-i18n="name">Makram Ben Rhouma</h1>
-
-          <p class="title" data-i18n="title">Web & Mobile developer </p>
+          <p class="eyebrow eyebrow--sm" data-i18n="about.greeting">Hello, I'm</p>
+          <h1 class="name" title="Makram Ben Rhouma">Makram Ben Rhouma</h1>
+          <p class="title" data-i18n="title">Full Stack &amp; DevOps Developer</p>
+          <p class="availability"><span class="pulse" aria-hidden="true"></span><span data-i18n="availability">Open to work · Germany</span></p>
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span data-i18n="showContacts">Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
+        <button class="info_more-btn" data-sidebar-btn aria-expanded="false" aria-controls="sidebar-more">
+          <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+          <span data-i18n="showContacts">Show contacts</span>
         </button>
-
       </div>
 
-      <div class="sidebar-info_more">
-
+      <div class="sidebar-info_more" id="sidebar-more">
         <div class="separator"></div>
 
         <ul class="contacts-list">
-
           <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
+            <span class="icon-box"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></span>
             <div class="contact-info">
               <p class="contact-title" data-i18n="email">Email</p>
-
               <a href="mailto:makram.benrhouma@gmail.com" class="contact-link">makram.benrhouma@gmail.com</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
+            <span class="icon-box"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></span>
             <div class="contact-info">
               <p class="contact-title" data-i18n="phone">Phone</p>
-
               <a href="tel:+21629290967" class="contact-link">+216 29 290 967</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="birthday">Birthday</p>
-
-              <time datetime="2000-09-14">Sept 14, 2000</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
+            <span class="icon-box"><ion-icon name="location-outline" aria-hidden="true"></ion-icon></span>
             <div class="contact-info">
               <p class="contact-title" data-i18n="location">Location</p>
-
-              <address> Tunis, 12004 Tunis (Tunisia)</address>
+              <address>Tunis, Tunisia · <span data-local-time>--:--</span></address>
             </div>
-
           </li>
-
         </ul>
 
         <div class="separator"></div>
 
         <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/makrem-ben-rhouma-201840204/" class="social-link" target="_blank">
-              <ion-icon name="logo-linkedin"></ion-icon>
+          <li>
+            <a href="https://github.com/makram-rhouma" class="social-link" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub">
+              <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
             </a>
           </li>
-
-          <li class="social-item">
-            <a href="https://github.com/Makram-BenRhouma-Dev" class="social-link" target="_blank">
-              <ion-icon name="logo-github"></ion-icon>
+          <li>
+            <a href="https://www.linkedin.com/in/makrem-ben-rhouma-201840204/" class="social-link" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn">
+              <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
             </a>
           </li>
-
+          <li>
+            <a href="mailto:makram.benrhouma@gmail.com" class="social-link" aria-label="Email">
+              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+            </a>
+          </li>
         </ul>
 
-
+        <button class="sidebar-cta" data-nav-link data-target="contact">
+          <span data-i18n="actions.letsTalk">Let's talk</span>
+          <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        </button>
       </div>
-
     </aside>
 
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
+    <!-- ==========================================================
+         MAIN CONTENT
+    =========================================================== -->
     <div class="main-content">
 
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-        <div class="navbar-container">
+      <!-- NAVBAR -->
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="navbar-inner">
           <ul class="navbar-list">
+            <span class="nav-indicator" aria-hidden="true"></span>
 
-            <li class="navbar-item">
-              <button class="navbar-link  active" data-nav-link data-i18n="nav.about">About</button>
+            <li>
+              <button class="navbar-link active" data-nav-link data-target="about" aria-current="page">
+                <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+                <span class="nav-label" data-i18n="nav.about">About</span>
+              </button>
             </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link data-i18n="nav.resume">Resume</button>
+            <li>
+              <button class="navbar-link" data-nav-link data-target="resume">
+                <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+                <span class="nav-label" data-i18n="nav.resume">Resume</span>
+              </button>
             </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link data-i18n="nav.portfolio">Portfolio</button>
+            <li>
+              <button class="navbar-link" data-nav-link data-target="portfolio">
+                <ion-icon name="grid-outline" aria-hidden="true"></ion-icon>
+                <span class="nav-label" data-i18n="nav.portfolio">Portfolio</span>
+              </button>
             </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link data-i18n="nav.blog">Blog</button>
+            <li>
+              <button class="navbar-link" data-nav-link data-target="blog">
+                <ion-icon name="newspaper-outline" aria-hidden="true"></ion-icon>
+                <span class="nav-label" data-i18n="nav.blog">Blog</span>
+              </button>
             </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link data-i18n="nav.contact">Contact</button>
+            <li>
+              <button class="navbar-link" data-nav-link data-target="contact">
+                <ion-icon name="paper-plane-outline" aria-hidden="true"></ion-icon>
+                <span class="nav-label" data-i18n="nav.contact">Contact</span>
+              </button>
             </li>
-
           </ul>
 
-          <!-- Language Selector -->
           <div class="language-selector">
-            <button class="language-toggle" id="languageToggle">
-              <ion-icon name="globe-outline"></ion-icon>
+            <button class="language-toggle" id="languageToggle" aria-haspopup="listbox" aria-expanded="false"
+              aria-label="Change language">
+              <ion-icon name="globe-outline" aria-hidden="true"></ion-icon>
               <span class="current-lang">EN</span>
-              <ion-icon name="chevron-down-outline" class="dropdown-icon"></ion-icon>
+              <ion-icon name="chevron-down-outline" class="dropdown-icon" aria-hidden="true"></ion-icon>
             </button>
 
-            <div class="language-dropdown" id="languageDropdown">
-              <button class="language-option active" data-lang="en">
-                <span class="flag">🇺🇸</span>
-                <span class="lang-name">English</span>
+            <div class="language-dropdown" id="languageDropdown" role="listbox" aria-label="Languages">
+              <button class="language-option active" data-lang="en" role="option" aria-selected="true">
+                <span class="flag">🇬🇧</span><span class="lang-name">English</span>
               </button>
-              <button class="language-option" data-lang="fr">
-                <span class="flag">🇫🇷</span>
-                <span class="lang-name">Français</span>
+              <button class="language-option" data-lang="fr" role="option" aria-selected="false">
+                <span class="flag">🇫🇷</span><span class="lang-name">Français</span>
               </button>
-              <button class="language-option" data-lang="de">
-                <span class="flag">🇩🇪</span>
-                <span class="lang-name">Deutsch</span>
+              <button class="language-option" data-lang="de" role="option" aria-selected="false">
+                <span class="flag">🇩🇪</span><span class="lang-name">Deutsch</span>
               </button>
             </div>
           </div>
         </div>
       </nav>
 
+      <!-- ==========================================================
+           ABOUT
+      =========================================================== -->
+      <article class="about active" data-page="about">
 
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
+        <header class="page-head" data-reveal>
+          <p class="eyebrow" data-i18n="about.eyebrow">Hello, I'm Makram</p>
           <h2 class="h2 article-title" data-i18n="about.title">About me</h2>
+          <p class="page-subtitle" data-i18n="about.subtitle">
+            Full Stack &amp; DevOps developer with 3+ years of experience shipping web, mobile and AI products.
+          </p>
         </header>
 
-        <section class="about-text">
-          <p data-i18n="about.description1">
-            I am a passionate and results-driven Full Stack & Mobile Developer with 2.1+ years of hands-on experience in
-            building web and mobile applications using Angular, Spring Boot, and Flutter. I also specialize in UI/UX
-            design using
-            Figma and Adobe XD, from initial wireframes to fully functional products.
-          </p>
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-copy" data-reveal style="--d:.05s">
+            <h3 class="hero-title" data-i18n="about.heroTitle">
+              I build scalable web, mobile and AI products from idea to production.
+            </h3>
 
-          <p data-i18n="about.description2">
-            I’m currently open to work and actively seeking new opportunities in Germany, ideally within a team focused
-            on
-            scalable, user-centered solutions where I can grow as a developer and designer.
-          </p>
-        </section>
+            <p class="hero-text" data-i18n="about.lead">
+              I turn complex requirements into fast, secure and user-centered products. From Angular and React
+              interfaces to Spring Boot APIs, Flutter apps, AI pipelines and containerized deployments, I own the
+              full lifecycle.
+            </p>
 
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title" data-i18n="about.serviceTitle">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg
-                " alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.services.webDev.title">Full Stack Web Development</h4>
-
-                <p class="service-item-text" data-i18n="about.services.webDev.description">
-                  Building scalable and secure applications using Angular, Spring Boot, and PostgreSQL.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.services.mobileDev.title">Mobile App Development</h4>
-
-                <p class="service-item-text" data-i18n="about.services.mobileDev.description">
-                  Developing cross-platform apps using Flutter, Firebase, and MVVM architecture.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.services.uiux.title">UI/UX Design</h4>
-
-                <p class="service-item-text" data-i18n="about.services.uiux.description">
-                  Creating high-fidelity mockups and user-centric designs using Figma.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/wordpress.svg" alt="WordPress" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.services.wordpress.title">WordPress Development</h4>
-
-                <p class="service-item-text" data-i18n="about.services.wordpress.description">
-                  Building and customizing fast, SEO-friendly websites for businesses using WordPress.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-          <h3 class="h3 testimonials-title" data-i18n="about.testimonialsTitle">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-2.png" alt="Eya Bennaser" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Eya Bennaser – administrateur système</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Makram was a key asset in the development of the Beekids Mobile App. His ability to handle both the
-                    Flutter development and the UI/UX design side helped us deliver a high-quality product within a
-                    short timeline.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Lassaad Mathlouthi" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Lassaad Mathlouthi – General Director
-                </h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    I was impressed by Makram’s fast learning curve and his capacity to adapt across various stacks:
-                    Angular, Spring Boot, Flutter, and even WordPress. He’s a versatile developer with a strong sense of
-                    aesthetics.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-3.png" alt="Nada Aziz" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Nada Aziz – UI/UX Team Lead</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Makram has an excellent design sensibility. He contributed beautiful and functional interfaces for
-                    Beehive Lodge and Find Me platforms. His Figma work is clean, accessible, and responsive-ready.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Aymen Gharbi" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Aymen Gharbi – DevOps Engineer</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    I collaborated with Makram on several deployment tasks. He understands the importance of clean Git
-                    practices, responsive UI integration, and testing workflows. A solid developer who cares about
-                    quality.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-        </section>
-
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Makram Ben Rhouma" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-nav-link data-target="portfolio">
+                <span data-i18n="actions.viewWork">View my work</span>
+                <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+              </button>
+              <button class="btn btn-ghost" data-nav-link data-target="contact">
+                <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+                <span data-i18n="actions.letsTalk">Let's talk</span>
+              </button>
             </div>
 
-            <div class="modal-content">
+            <p class="hero-roles">
+              <span class="roles-label" data-i18n="about.rolesLabel">Currently building as</span>
+              <span class="typing-wrap"><span data-typing>Full Stack Developer</span></span>
+            </p>
+          </div>
 
-              <h4 class="h3 modal-title" data-modal-title>Makram Ben Rhouma</h4>
+          <div class="hero-visual" data-reveal style="--d:.15s" aria-hidden="true">
+            <div class="hero-orbit">
+              <span class="orbit-ring ring-1"></span>
+              <span class="orbit-ring ring-2"></span>
+              <span class="orbit-ring ring-3"></span>
 
-              <time datetime="2025-06-20">20 June, 2025</time>
-
-              <div data-modal-text>
-                <p>
-                  Ben Rhouma was hired to create a corporate identity. We were very pleased with the work done. She has
-                  a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
+              <div class="hero-card spotlight">
+                <div class="hero-card-head">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="mono">~/makram</span>
+                  <span class="hero-live"><span class="pulse"></span>online</span>
+                </div>
+                <pre class="hero-code"><code><span class="c-key">const</span> makram = {
+  role: <span class="c-str">"Full Stack &amp; DevOps"</span>,
+  stack: [<span class="c-str">"Angular"</span>, <span class="c-str">"Spring"</span>, <span class="c-str">"Flutter"</span>],
+  focus: <span class="c-str">"AI &amp; scalable systems"</span>,
+  shipping: <span class="c-num">true</span>
+};</code></pre>
+                <div class="hero-card-foot">
+                  <span class="chip chip--gold">3+ years</span>
+                  <span class="chip">10+ projects</span>
+                  <span class="chip chip--teal">3 apps live</span>
+                </div>
               </div>
 
+              <span class="float-chip chip-angular"><ion-icon name="logo-angular"></ion-icon> Angular</span>
+              <span class="float-chip chip-flutter"><ion-icon name="phone-portrait-outline"></ion-icon> Flutter</span>
+              <span class="float-chip chip-spring"><ion-icon name="leaf-outline"></ion-icon> Spring</span>
+              <span class="float-chip chip-docker"><ion-icon name="cube-outline"></ion-icon> Docker</span>
             </div>
+          </div>
+        </section>
 
-          </section>
+        <!-- STATS -->
+        <section class="stats" aria-label="Key numbers">
+          <div class="stat spotlight" data-reveal style="--d:.05s">
+            <span class="stat-value"><span data-counter="3">0</span><span class="stat-suffix">+</span></span>
+            <p data-i18n="about.stats.years">Years of experience</p>
+          </div>
+          <div class="stat spotlight" data-reveal style="--d:.1s">
+            <span class="stat-value"><span data-counter="10">0</span><span class="stat-suffix">+</span></span>
+            <p data-i18n="about.stats.projects">Projects delivered</p>
+          </div>
+          <div class="stat spotlight" data-reveal style="--d:.15s">
+            <span class="stat-value"><span data-counter="3">0</span></span>
+            <p data-i18n="about.stats.apps">Apps published</p>
+          </div>
+          <div class="stat spotlight" data-reveal style="--d:.2s">
+            <span class="stat-value"><span data-counter="15">0</span><span class="stat-suffix">+</span></span>
+            <p data-i18n="about.stats.certs">Certifications</p>
+          </div>
+        </section>
 
+        <!-- TECH MARQUEE -->
+        <div class="marquee" data-reveal aria-hidden="true">
+          <div class="marquee-track">
+            <span class="marquee-item"><ion-icon name="logo-angular"></ion-icon> Angular</span>
+            <span class="marquee-item"><ion-icon name="logo-react"></ion-icon> React</span>
+            <span class="marquee-item"><ion-icon name="logo-nodejs"></ion-icon> Node.js</span>
+            <span class="marquee-item"><ion-icon name="leaf-outline"></ion-icon> Spring Boot</span>
+            <span class="marquee-item"><ion-icon name="phone-portrait-outline"></ion-icon> Flutter</span>
+            <span class="marquee-item"><ion-icon name="logo-python"></ion-icon> Python</span>
+            <span class="marquee-item"><ion-icon name="cube-outline"></ion-icon> Docker</span>
+            <span class="marquee-item"><ion-icon name="cloud-outline"></ion-icon> Kubernetes</span>
+            <span class="marquee-item"><ion-icon name="sparkles-outline"></ion-icon> AI agents</span>
+            <span class="marquee-item"><ion-icon name="server-outline"></ion-icon> FastAPI</span>
+            <span class="marquee-item"><ion-icon name="git-branch-outline"></ion-icon> CI/CD</span>
+            <span class="marquee-item"><ion-icon name="color-palette-outline"></ion-icon> Figma</span>
+
+            <span class="marquee-item"><ion-icon name="logo-angular"></ion-icon> Angular</span>
+            <span class="marquee-item"><ion-icon name="logo-react"></ion-icon> React</span>
+            <span class="marquee-item"><ion-icon name="logo-nodejs"></ion-icon> Node.js</span>
+            <span class="marquee-item"><ion-icon name="leaf-outline"></ion-icon> Spring Boot</span>
+            <span class="marquee-item"><ion-icon name="phone-portrait-outline"></ion-icon> Flutter</span>
+            <span class="marquee-item"><ion-icon name="logo-python"></ion-icon> Python</span>
+            <span class="marquee-item"><ion-icon name="cube-outline"></ion-icon> Docker</span>
+            <span class="marquee-item"><ion-icon name="cloud-outline"></ion-icon> Kubernetes</span>
+            <span class="marquee-item"><ion-icon name="sparkles-outline"></ion-icon> AI agents</span>
+            <span class="marquee-item"><ion-icon name="server-outline"></ion-icon> FastAPI</span>
+            <span class="marquee-item"><ion-icon name="git-branch-outline"></ion-icon> CI/CD</span>
+            <span class="marquee-item"><ion-icon name="color-palette-outline"></ion-icon> Figma</span>
+          </div>
         </div>
 
+        <!-- SERVICES -->
+        <section class="service">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow" data-i18n="services.eyebrow">What I do</p>
+              <h3 class="h3 section-title" data-i18n="services.title">Four strengths, one profile</h3>
+            </div>
+            <p class="section-subtitle" data-i18n="services.subtitle">
+              One profile covering the full product lifecycle, from design system to production.
+            </p>
+          </div>
 
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-
-          <h3 class="h3 clients-title" data-i18n="about.clientsTitle">Clients</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-7-color.png" alt="client logo">
-              </a>
+          <ul class="service-list">
+            <li class="service-item spotlight" data-reveal style="--d:.05s">
+              <span class="service-number">01</span>
+              <span class="service-icon"><ion-icon name="code-slash-outline" aria-hidden="true"></ion-icon></span>
+              <h4 class="h4 service-item-title" data-i18n="services.items.web.title">Full Stack Engineering</h4>
+              <p class="service-item-text" data-i18n="services.items.web.text">
+                Angular, React, Spring Boot, Node.js and Python/FastAPI — secure APIs, clean architecture and
+                responsive interfaces.
+              </p>
+              <div class="service-tags">
+                <span class="chip">Angular</span><span class="chip">Spring Boot</span><span class="chip">React</span>
+              </div>
             </li>
 
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-8-color.png" alt="client logo">
-              </a>
+            <li class="service-item spotlight" data-reveal style="--d:.1s">
+              <span class="service-number">02</span>
+              <span class="service-icon"><ion-icon name="phone-portrait-outline" aria-hidden="true"></ion-icon></span>
+              <h4 class="h4 service-item-title" data-i18n="services.items.mobile.title">Mobile Development</h4>
+              <p class="service-item-text" data-i18n="services.items.mobile.text">
+                Flutter apps with MVVM, Firebase, real-time features and store releases on Android and iOS.
+              </p>
+              <div class="service-tags">
+                <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">MVVM</span>
+              </div>
             </li>
 
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-12-color.png" alt="client logo">
-              </a>
+            <li class="service-item spotlight" data-reveal style="--d:.15s">
+              <span class="service-number">03</span>
+              <span class="service-icon"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon></span>
+              <h4 class="h4 service-item-title" data-i18n="services.items.ai.title">AI &amp; Automation</h4>
+              <p class="service-item-text" data-i18n="services.items.ai.text">
+                Machine learning, OCR, document extraction and Gemini-powered agents that automate real workflows.
+              </p>
+              <div class="service-tags">
+                <span class="chip">ML</span><span class="chip">Gemini</span><span class="chip">OCR</span>
+              </div>
             </li>
 
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-11-color.png" alt="client logo">
-              </a>
+            <li class="service-item spotlight" data-reveal style="--d:.2s">
+              <span class="service-number">04</span>
+              <span class="service-icon"><ion-icon name="cloud-done-outline" aria-hidden="true"></ion-icon></span>
+              <h4 class="h4 service-item-title" data-i18n="services.items.devops.title">DevOps &amp; Cloud</h4>
+              <p class="service-item-text" data-i18n="services.items.devops.text">
+                Docker, Kubernetes, CI/CD, SonarQube, Nexus and HashiCorp Vault for reliable, secure delivery.
+              </p>
+              <div class="service-tags">
+                <span class="chip">Docker</span><span class="chip">CI/CD</span><span class="chip">Vault</span>
+              </div>
             </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-13-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-9-color.png" alt="client logo">
-              </a>
-            </li>
-
           </ul>
+        </section>
 
+        <!-- IMPACT -->
+        <section class="impact">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow" data-i18n="impact.eyebrow">Selected impact</p>
+              <h3 class="h3 section-title" data-i18n="impact.title">Results, not just features</h3>
+            </div>
+          </div>
+
+          <ul class="impact-list">
+            <li class="impact-item spotlight" data-reveal style="--d:.05s">
+              <ion-icon name="rocket-outline" aria-hidden="true"></ion-icon>
+              <h4 data-i18n="impact.items.delivered.title">10+ projects delivered</h4>
+              <p data-i18n="impact.items.delivered.text">Web, mobile and internal apps from UI/UX to production.</p>
+            </li>
+            <li class="impact-item spotlight" data-reveal style="--d:.1s">
+              <ion-icon name="phone-portrait-outline" aria-hidden="true"></ion-icon>
+              <h4 data-i18n="impact.items.apps.title">3 published apps</h4>
+              <p data-i18n="impact.items.apps.text">Android and iOS releases, including Beehive Lodge on Google Play.</p>
+            </li>
+            <li class="impact-item spotlight" data-reveal style="--d:.15s">
+              <ion-icon name="videocam-outline" aria-hidden="true"></ion-icon>
+              <h4 data-i18n="impact.items.stream.title">Live streaming in production</h4>
+              <p data-i18n="impact.items.stream.text">Self-hosted LiveKit with TURN, TLS and Nginx in production.</p>
+            </li>
+            <li class="impact-item spotlight" data-reveal style="--d:.2s">
+              <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+              <h4 data-i18n="impact.items.ai.title">AI résumé engine</h4>
+              <p data-i18n="impact.items.ai.text">Hybrid rules + ML + Gemini agent shipped in 3 months.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow" data-i18n="testimonials.eyebrow">Kind words</p>
+              <h3 class="h3 section-title" data-i18n="about.testimonialsTitle">Testimonials</h3>
+            </div>
+            <div class="carousel-nav">
+              <button class="carousel-btn" data-testimonial-prev aria-label="Previous testimonial">
+                <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+              </button>
+              <button class="carousel-btn" data-testimonial-next aria-label="Next testimonial">
+                <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+              </button>
+            </div>
+          </div>
+
+          <ul class="testimonials-list" data-testimonials-track>
+            <li class="testimonials-item">
+              <div class="content-card spotlight" data-testimonials-item tabindex="0" role="button"
+                aria-label="Read testimonial from Eya Bennaser">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+                <p class="testimonials-text" data-testimonials-text>
+                  Makram was a key asset in the development of the Beekids Mobile App. His ability to handle both
+                  Flutter development and UI/UX design helped us deliver a high-quality product within a short
+                  timeline.
+                </p>
+                <div class="testimonial-author">
+                  <figure class="testimonials-avatar-box">
+                    <img src="./assets/images/avatar-2.png" alt="Eya Bennaser" width="60" height="60"
+                      data-testimonials-avatar>
+                  </figure>
+                  <div>
+                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Eya Bennaser</h4>
+                    <p class="testimonials-role" data-i18n="testimonials.roles.productOwner">Product Owner</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card spotlight" data-testimonials-item tabindex="0" role="button"
+                aria-label="Read testimonial from Lassaad Mathlouthi">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+                <p class="testimonials-text" data-testimonials-text>
+                  I was impressed by Makram's fast learning curve and his capacity to adapt across various stacks:
+                  Angular, Spring Boot, Flutter, and even WordPress. He's a versatile developer with a strong sense
+                  of aesthetics.
+                </p>
+                <div class="testimonial-author">
+                  <figure class="testimonials-avatar-box">
+                    <img src="./assets/images/avatar-1.png" alt="Lassaad Mathlouthi" width="60" height="60"
+                      data-testimonials-avatar>
+                  </figure>
+                  <div>
+                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Lassaad Mathlouthi</h4>
+                    <p class="testimonials-role" data-i18n="testimonials.roles.director">General Director</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card spotlight" data-testimonials-item tabindex="0" role="button"
+                aria-label="Read testimonial from Nada Aziz">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+                <p class="testimonials-text" data-testimonials-text>
+                  Makram has an excellent design sensibility. He contributed beautiful and functional interfaces
+                  for Beehive Lodge and Find Me. His Figma work is clean, accessible and responsive-ready.
+                </p>
+                <div class="testimonial-author">
+                  <figure class="testimonials-avatar-box">
+                    <img src="./assets/images/avatar-3.png" alt="Nada Aziz" width="60" height="60"
+                      data-testimonials-avatar>
+                  </figure>
+                  <div>
+                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Nada Aziz</h4>
+                    <p class="testimonials-role" data-i18n="testimonials.roles.designLead">UI/UX Team Lead</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card spotlight" data-testimonials-item tabindex="0" role="button"
+                aria-label="Read testimonial from Aymen Gharbi">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
+                <p class="testimonials-text" data-testimonials-text>
+                  I collaborated with Makram on several deployment tasks. He understands the importance of clean
+                  Git practices, responsive UI integration and testing workflows. A solid developer who cares about
+                  quality.
+                </p>
+                <div class="testimonial-author">
+                  <figure class="testimonials-avatar-box">
+                    <img src="./assets/images/avatar-4.png" alt="Aymen Gharbi" width="60" height="60"
+                      data-testimonials-avatar>
+                  </figure>
+                  <div>
+                    <h4 class="h4 testimonials-item-title" data-testimonials-title>Aymen Gharbi</h4>
+                    <p class="testimonials-role" data-i18n="testimonials.roles.devops">DevOps Engineer</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- CLIENTS -->
+        <section class="clients">
+          <p class="eyebrow" data-reveal data-i18n="about.clientsTitle">Trusted by</p>
+          <ul class="clients-list" data-reveal>
+            <li><img src="./assets/images/logo-7-color.png" alt="Client logo" loading="lazy"></li>
+            <li><img src="./assets/images/logo-8-color.png" alt="Client logo" loading="lazy"></li>
+            <li><img src="./assets/images/logo-12-color.png" alt="Client logo" loading="lazy"></li>
+            <li><img src="./assets/images/logo-11-color.png" alt="Client logo" loading="lazy"></li>
+            <li><img src="./assets/images/logo-13-color.png" alt="Client logo" loading="lazy"></li>
+            <li><img src="./assets/images/logo-9-color.png" alt="Client logo" loading="lazy"></li>
+            <li><img src="./assets/images/logo-10-color.png" alt="Client logo" loading="lazy"></li>
+            <li><img src="./assets/images/logo-1-color.png" alt="Client logo" loading="lazy"></li>
+          </ul>
         </section>
 
       </article>
 
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
+      <!-- ==========================================================
+           RESUME
+      =========================================================== -->
       <article class="resume" data-page="resume">
 
-        <header>
+        <header class="page-head" data-reveal>
+          <p class="eyebrow" data-i18n="resume.eyebrow">My journey</p>
           <h2 class="h2 article-title" data-i18n="resume.title">Resume</h2>
+          <p class="page-subtitle" data-i18n="resume.subtitle">
+            3+ years of shipping products, from Figma to production.
+          </p>
         </header>
 
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+        <div class="resume-grid">
+          <!-- EXPERIENCE -->
+          <section class="timeline resume-main">
+            <div class="title-wrapper" data-reveal>
+              <span class="icon-box"><ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon></span>
+              <h3 class="h3" data-i18n="resume.experience">Experience</h3>
             </div>
-            <h3 class="h3" data-i18n="resume.education">Education</h3>
+
+            <ol class="timeline-list">
+              <li class="timeline-item" data-reveal>
+                <div class="timeline-item-head">
+                  <h4 class="h4 timeline-item-title">Full Stack &amp; DevOps Developer</h4>
+                  <span class="timeline-date">2026 – <span data-i18n="resume.present">Present</span></span>
+                </div>
+                <p class="timeline-company">TakTak · Multi-sector delivery platform · Tunis</p>
+                <ul class="timeline-bullets">
+                  <li>Built the Angular 17 front end for 5 workspaces with lazy-loaded modules and 3 route guard types.</li>
+                  <li>Architected a Spring Boot 3.5 / Java 21 API across 11 business domains, 4 sign-in methods and
+                    Stripe + cash-on-delivery payments.</li>
+                  <li>Engineered real-time tracking (geolocation, nearest courier, ETA), OCR KYC, 3-channel
+                    notifications and an AI support chatbot.</li>
+                  <li>Optimised CI/CD with Docker, SonarQube, Nexus and HashiCorp Vault across 5 external services.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span class="chip">Angular 17</span><span class="chip">Spring Boot 3.5</span>
+                  <span class="chip">PostgreSQL</span><span class="chip">Stripe</span>
+                  <span class="chip">Docker</span><span class="chip">Vault</span>
+                </div>
+              </li>
+
+              <li class="timeline-item" data-reveal>
+                <div class="timeline-item-head">
+                  <h4 class="h4 timeline-item-title">Designer &amp; Full Stack Developer — AI</h4>
+                  <span class="timeline-date">2026 · 3 months</span>
+                </div>
+                <p class="timeline-company">Beehive CV Studio · Internal AI application · Tunis</p>
+                <ul class="timeline-bullets">
+                  <li>Shipped an internal app that converts résumés (PDF, DOCX, text) into the official template in
+                    PDF, Word and HTML.</li>
+                  <li>Coded a Python/FastAPI extraction microservice with OCR, Pydantic validation and 4 section types.</li>
+                  <li>Combined local rules, a Machine Learning model in shadow mode and a Gemini supervision agent.</li>
+                  <li>Added anonymisation, version history, PostgreSQL full-text search and 6 security mechanisms.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span class="chip">Python</span><span class="chip">FastAPI</span>
+                  <span class="chip">Gemini</span><span class="chip">OCR</span>
+                  <span class="chip">PostgreSQL</span><span class="chip">Puppeteer</span>
+                </div>
+              </li>
+
+              <li class="timeline-item" data-reveal>
+                <div class="timeline-item-head">
+                  <h4 class="h4 timeline-item-title">Full Stack Developer &amp; UI/UX Designer</h4>
+                  <span class="timeline-date">2023 – <span data-i18n="resume.present">Present</span></span>
+                </div>
+                <p class="timeline-company">Digital Power Consulting · Tunis</p>
+                <ul class="timeline-bullets">
+                  <li>Delivered 10+ web, mobile and internal applications end to end in a SCRUM team, from
+                    requirements and UI/UX to production.</li>
+                  <li>Worked across Angular, React, Spring Boot, Node.js, Python and Flutter with a strong focus on
+                    architecture, performance and maintainability.</li>
+                  <li>Owned design systems in Figma/Adobe XD, code reviews and deployment workflows.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span class="chip">SCRUM</span><span class="chip">Angular</span><span class="chip">React</span>
+                  <span class="chip">Spring Boot</span><span class="chip">Flutter</span>
+                </div>
+              </li>
+
+              <li class="timeline-item" data-reveal>
+                <div class="timeline-item-head">
+                  <h4 class="h4 timeline-item-title">Flutter Mobile Developer &amp; UI/UX Designer</h4>
+                  <span class="timeline-date">Nov 2024 – 2025</span>
+                </div>
+                <p class="timeline-company">Beekids · StockHive · Beehive Lodge</p>
+                <ul class="timeline-bullets">
+                  <li>Released 3 Flutter apps for Android and iOS using MVVM, from Figma mockups to store release.</li>
+                  <li>Launched Beehive Lodge on Google Play with real-time messaging between tenants and owners.</li>
+                  <li>Added LiveKit video streaming and online payments to Beekids Mobile; WebSocket alerts to
+                    StockHive.</li>
+                  <li>Automated APK/AAB builds for 3 apps with GitLab CI and Jenkins.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase</span>
+                  <span class="chip">LiveKit</span><span class="chip">CI/CD</span>
+                </div>
+              </li>
+
+              <li class="timeline-item" data-reveal>
+                <div class="timeline-item-head">
+                  <h4 class="h4 timeline-item-title">Full Stack Developer &amp; UI/UX Designer</h4>
+                  <span class="timeline-date">Jun 2024 – Nov 2024</span>
+                </div>
+                <p class="timeline-company">Beekids · Educational platform with live streaming</p>
+                <ul class="timeline-bullets">
+                  <li>Defined the design system, then built the Angular 17 / NgRx front end and secured Spring Boot
+                    API (JWT, Spring Security, PostgreSQL) for 5 modules.</li>
+                  <li>Created live video streaming for web and mobile with LiveKit (WebRTC): rooms, permissions and
+                    access tokens.</li>
+                  <li>Deployed 4 containerized services with Docker and GitLab CI; streamed events with Kafka and
+                    WebSocket.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span class="chip">Angular 17</span><span class="chip">NgRx</span><span class="chip">Spring Boot</span>
+                  <span class="chip">LiveKit</span><span class="chip">Kafka</span>
+                </div>
+              </li>
+
+              <li class="timeline-item" data-reveal>
+                <div class="timeline-item-head">
+                  <h4 class="h4 timeline-item-title">Angular Front-end Developer &amp; UI/UX Designer</h4>
+                  <span class="timeline-date">Jan 2024 – Jul 2024</span>
+                </div>
+                <p class="timeline-company">DSMS · Find Me · Beehive Training</p>
+                <ul class="timeline-bullets">
+                  <li>Developed Angular / NgRx interfaces for 3 platforms: school management, résumé submission and
+                    e-learning.</li>
+                  <li>Accelerated loading with lazy loading and caching; covered components with unit tests.</li>
+                  <li>Embedded an AI résumé-verification model in Find Me for candidates and recruiters.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span class="chip">Angular</span><span class="chip">NgRx</span><span class="chip">Jasmine</span>
+                  <span class="chip">AI/ML</span>
+                </div>
+              </li>
+
+              <li class="timeline-item" data-reveal>
+                <div class="timeline-item-head">
+                  <h4 class="h4 timeline-item-title">WordPress Developer &amp; Web Designer</h4>
+                  <span class="timeline-date">Jun 2024 – Jun 2025</span>
+                </div>
+                <p class="timeline-company">Beekids · Beehive Enterprise · Construction · Digital</p>
+                <ul class="timeline-bullets">
+                  <li>Designed and built 4 mobile-friendly WordPress websites with custom themes and plugins.</li>
+                  <li>Optimised SEO, performance and security; managed SSL certificates and backups.</li>
+                </ul>
+                <div class="timeline-tags">
+                  <span class="chip">WordPress</span><span class="chip">PHP</span><span class="chip">SEO</span>
+                  <span class="chip">Elementor</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- SIDE COLUMN -->
+          <aside class="resume-side">
+            <section class="side-card" data-reveal>
+              <div class="title-wrapper">
+                <span class="icon-box"><ion-icon name="school-outline" aria-hidden="true"></ion-icon></span>
+                <h3 class="h3" data-i18n="resume.education">Education</h3>
+              </div>
+              <div class="side-card-body">
+                <h4 class="h4">Professional Technician Certificate in Business Computing</h4>
+                <p class="side-meta">IPSET · Tunis · 2023</p>
+                <p class="side-text">Programming, databases, web development and information systems.</p>
+              </div>
+            </section>
+
+            <section class="side-card" data-reveal>
+              <div class="title-wrapper">
+                <span class="icon-box"><ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon></span>
+                <h3 class="h3" data-i18n="resume.certifications">Certifications</h3>
+              </div>
+              <div class="side-card-body">
+                <ul class="cert-list">
+                  <li><span>Software Security for Web Applications</span><em>Coursera · 2023</em></li>
+                  <li><span>Introduction to DevOps</span><em>Coursera · 2023</em></li>
+                  <li><span>Introduction to Cloud Computing</span><em>Coursera · 2023</em></li>
+                  <li><span>Angular for Front End Engineers</span><em>Coursera · 2023</em></li>
+                  <li><span>Agile Development &amp; Scrum</span><em>Coursera · 2023</em></li>
+                  <li><span>Foundations of User Experience Design</span><em>Coursera · 2024</em></li>
+                  <li><span>Python, SQL &amp; PHP</span><em>Sololearn · 2022</em></li>
+                </ul>
+                <a class="text-link" href="https://coursera.org/share/edba5c1a2559d08c0fcf2266bc69c9d4"
+                  target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="resume.viewCertificate">View a certificate</span>
+                  <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                </a>
+              </div>
+            </section>
+
+            <section class="side-card" data-reveal>
+              <div class="title-wrapper">
+                <span class="icon-box"><ion-icon name="language-outline" aria-hidden="true"></ion-icon></span>
+                <h3 class="h3" data-i18n="resume.languagesTitle">Languages</h3>
+              </div>
+              <div class="side-card-body">
+                <ul class="language-list">
+                  <li><span>Arabic</span><em data-i18n="resume.languages.native">Native</em></li>
+                  <li><span>French</span><em>B2</em></li>
+                  <li><span>English</span><em>B2</em></li>
+                  <li><span>German</span><em>B1</em></li>
+                </ul>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <!-- SKILLS -->
+        <section class="skill">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow" data-i18n="resume.skillsEyebrow">Toolbox</p>
+              <h3 class="h3 section-title" data-i18n="resume.skillsTitle">Core skills</h3>
+            </div>
+            <p class="section-subtitle" data-i18n="resume.skillsSubtitle">
+              A practical toolbox built on real projects, not tutorials.
+            </p>
           </div>
 
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Professional Technician Certificate in Applied Computer Science for
-                Management</h4>
-              <span>2023 – IPSET, Tunis, Tunisia</span>
-              <p class="timeline-text">Completed technical studies in software development, information systems, and
-                database management.</p>
+          <ul class="skills-list content-card">
+            <li class="skills-item" data-reveal>
+              <div class="skill-head"><h5>Frontend engineering</h5><span>92%</span></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="--level:92%"></div></div>
             </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Coursera Certifications</h4>
-              <span>2022 – 2024</span>
-              <p class="timeline-text">
-                - Software Security for Web Applications<br>
-                - Introduction to VueJS Framework<br>
-                - Cloud Computing & DevOps<br>
-                - UX Design Fundamentals<br>
-                - Angular for Front-End Engineers<br>
-                - Agile & Scrum Basics<br>
-                - Python, SQL, PHP (Sololearn)
-              </p>
+            <li class="skills-item" data-reveal>
+              <div class="skill-head"><h5>Backend &amp; APIs</h5><span>88%</span></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="--level:88%"></div></div>
             </li>
+            <li class="skills-item" data-reveal>
+              <div class="skill-head"><h5>Mobile development</h5><span>90%</span></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="--level:90%"></div></div>
+            </li>
+            <li class="skills-item" data-reveal>
+              <div class="skill-head"><h5>DevOps &amp; cloud</h5><span>82%</span></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="--level:82%"></div></div>
+            </li>
+            <li class="skills-item" data-reveal>
+              <div class="skill-head"><h5>AI engineering</h5><span>78%</span></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="--level:78%"></div></div>
+            </li>
+            <li class="skills-item" data-reveal>
+              <div class="skill-head"><h5>UI/UX design</h5><span>92%</span></div>
+              <div class="skill-progress-bg"><div class="skill-progress-fill" style="--level:92%"></div></div>
+            </li>
+          </ul>
 
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="briefcase-outline"></ion-icon>
+          <div class="stack-grid">
+            <div class="stack-card" data-reveal>
+              <h4><ion-icon name="code-slash-outline" aria-hidden="true"></ion-icon> Frontend</h4>
+              <div class="chip-row">
+                <span class="chip">Angular</span><span class="chip">React</span><span class="chip">TypeScript</span>
+                <span class="chip">JavaScript</span><span class="chip">NgRx</span><span class="chip">RxJS</span>
+                <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">SCSS</span>
+                <span class="chip">Bootstrap</span>
+              </div>
             </div>
-            <h3 class="h3" data-i18n="resume.experience">Experience</h3>
+            <div class="stack-card" data-reveal>
+              <h4><ion-icon name="server-outline" aria-hidden="true"></ion-icon> Backend</h4>
+              <div class="chip-row">
+                <span class="chip">Java</span><span class="chip">Spring Boot</span>
+                <span class="chip">Spring Security</span><span class="chip">Hibernate</span><span class="chip">Node.js</span>
+                <span class="chip">Express</span><span class="chip">Python</span><span class="chip">FastAPI</span>
+                <span class="chip">PHP</span><span class="chip">Laravel</span>
+              </div>
+            </div>
+            <div class="stack-card" data-reveal>
+              <h4><ion-icon name="phone-portrait-outline" aria-hidden="true"></ion-icon> Mobile &amp; AI</h4>
+              <div class="chip-row">
+                <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">MVVM</span>
+                <span class="chip">Firebase</span><span class="chip">SQLite</span><span class="chip">Machine Learning</span>
+                <span class="chip">AI Agents</span><span class="chip">Gemini API</span><span class="chip">OCR</span>
+              </div>
+            </div>
+            <div class="stack-card" data-reveal>
+              <h4><ion-icon name="cube-outline" aria-hidden="true"></ion-icon> DevOps &amp; data</h4>
+              <div class="chip-row">
+                <span class="chip">Docker</span><span class="chip">Docker Compose</span>
+                <span class="chip">Kubernetes</span><span class="chip">GitLab CI</span><span class="chip">Jenkins</span>
+                <span class="chip">ArgoCD</span><span class="chip">HashiCorp Vault</span><span class="chip">Nginx</span>
+                <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Oracle</span>
+                <span class="chip">MinIO</span>
+              </div>
+            </div>
+            <div class="stack-card" data-reveal>
+              <h4><ion-icon name="git-network-outline" aria-hidden="true"></ion-icon> Architecture &amp; testing</h4>
+              <div class="chip-row">
+                <span class="chip">Microservices</span><span class="chip">REST APIs</span><span class="chip">WebSocket</span>
+                <span class="chip">Kafka</span><span class="chip">WebRTC</span><span class="chip">LiveKit</span>
+                <span class="chip">JWT</span><span class="chip">OAuth2</span><span class="chip">JUnit</span>
+                <span class="chip">Pytest</span><span class="chip">Jasmine</span><span class="chip">SonarQube</span>
+              </div>
+            </div>
+            <div class="stack-card" data-reveal>
+              <h4><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon> Design &amp; methods</h4>
+              <div class="chip-row">
+                <span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Photoshop</span>
+                <span class="chip">Illustrator</span><span class="chip">Design systems</span><span class="chip">SCRUM</span>
+                <span class="chip">Code review</span><span class="chip">Git</span><span class="chip">Jira</span>
+              </div>
+            </div>
           </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Flutter Developer & UI/UX Designer – DPC</h4>
-              <span>11/2024 – Present</span>
-              <p class="timeline-text">
-                Developed Beekids Mobile using Flutter + Firebase + MVVM. Real-time chat, post sharing, push
-                notifications, full UI/UX with Figma.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">WordPress Developer & Web Designer – DPC</h4>
-              <span>06/2024 – 09/2024</span>
-              <p class="timeline-text">
-                Built Beekids showcase site. Created full WP theme, integrated demo calendar plugin, SEO & responsive
-                design with Figma/Elementor.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Full Stack Developer – DPC</h4>
-              <span>06/2024 – 11/2024</span>
-              <p class="timeline-text">
-                Created Beekids Web Platform (Angular 17 + Spring Boot). Focus on social posts, messaging, user
-                management & event scheduling.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Mobile Developer – DPC</h4>
-              <span>03/2025 – 2025</span>
-              <p class="timeline-text">
-                Built Beehive Lodge Mobile (real estate app) with Flutter. Reservation system, chat, Firebase push &
-                REST APIs.
-              </p>
-            </li>
-
-          </ol>
         </section>
-
-        <section class="skill">
-          <h3 class="h3 skills-title" data-i18n="resume.skillsTitle">My Skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Frontend: Angular, HTML, CSS, SCSS, Bootstrap</h5>
-                <data value="90">90%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Backend: Java, Spring Boot, REST APIs</h5>
-                <data value="85">85%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 85%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Mobile: Flutter, Dart, Firebase</h5>
-                <data value="90">90%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">UI/UX: Figma, Adobe XD, Photoshop</h5>
-                <data value="95">95%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 95%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">CMS & Tools: WordPress, GitLab, VS Code</h5>
-                <data value="80">80%</data>
-              </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-            </li>
-
-          </ul>
-        </section>
-        <section class="skill">
-          <h3 class="h3 skills-title" data-i18n="resume.languagesTitle">Languages</h3>
-
-          <ul class="skills-list content-card">
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">English</h5>
-                <data value="80">B2</data>
-              </div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">French</h5>
-                <data value="80">B2</data>
-              </div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">German</h5>
-                <data value="60">B1 (written), A2 (spoken)</data>
-              </div>
-            </li>
-          </ul>
-        </section>
-
 
       </article>
 
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
+      <!-- ==========================================================
+           PORTFOLIO
+      =========================================================== -->
       <article class="portfolio" data-page="portfolio">
 
-        <header>
+        <header class="page-head" data-reveal>
+          <p class="eyebrow" data-i18n="portfolio.eyebrow">Selected work</p>
           <h2 class="h2 article-title" data-i18n="portfolio.title">Portfolio</h2>
+          <p class="page-subtitle" data-i18n="portfolio.subtitle">
+            Web, mobile, AI and product design — built to solve real problems.
+          </p>
         </header>
 
         <section class="projects">
-
-          <ul class="filter-list">
-            <li class="filter-item"><button class="active" data-filter-btn data-i18n="portfolio.filterAll">All</button></li>
-            <li class="filter-item"><button data-filter-btn data-i18n="portfolio.filterWebDesign">Web design</button></li>
-            <li class="filter-item"><button data-filter-btn data-i18n="portfolio.filterApplications">Applications</button></li>
-            <li class="filter-item"><button data-filter-btn data-i18n="portfolio.filterWebDev">Web development</button></li>
+          <ul class="filter-list" data-reveal>
+            <li><button class="filter-btn active" data-filter-btn data-filter="all" data-i18n="portfolio.filterAll">All</button></li>
+            <li><button class="filter-btn" data-filter-btn data-filter="web" data-i18n="portfolio.filterWeb">Web</button></li>
+            <li><button class="filter-btn" data-filter-btn data-filter="mobile" data-i18n="portfolio.filterMobile">Mobile</button></li>
+            <li><button class="filter-btn" data-filter-btn data-filter="ai" data-i18n="portfolio.filterAi">AI</button></li>
+            <li><button class="filter-btn" data-filter-btn data-filter="design" data-i18n="portfolio.filterDesign">Design</button></li>
           </ul>
 
-          <div class="filter-select-box">
-            <button class="filter-select" data-select>
-              <div class="select-value" data-selecct-value data-i18n="portfolio.selectCategory">Select category</div>
-              <div class="select-icon"><ion-icon name="chevron-down"></ion-icon></div>
+          <div class="filter-select-box" data-reveal>
+            <button class="filter-select" data-filter-select aria-expanded="false">
+              <span data-select-value data-i18n="portfolio.filterAll">All</span>
+              <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
             </button>
-
             <ul class="select-list">
-              <li class="select-item"><button data-select-item data-i18n="portfolio.filterAll">All</button></li>
-              <li class="select-item"><button data-select-item data-i18n="portfolio.filterWebDesign">Web design</button></li>
-              <li class="select-item"><button data-select-item data-i18n="portfolio.filterApplications">Applications</button></li>
-              <li class="select-item"><button data-select-item data-i18n="portfolio.filterWebDev">Web development</button></li>
+              <li><button data-select-item data-filter="all" data-i18n="portfolio.filterAll">All</button></li>
+              <li><button data-select-item data-filter="web" data-i18n="portfolio.filterWeb">Web</button></li>
+              <li><button data-select-item data-filter="mobile" data-i18n="portfolio.filterMobile">Mobile</button></li>
+              <li><button data-select-item data-filter="ai" data-i18n="portfolio.filterAi">AI</button></li>
+              <li><button data-select-item data-filter="design" data-i18n="portfolio.filterDesign">Design</button></li>
             </ul>
           </div>
 
           <ul class="project-list">
-
-            <li class="project-item active" data-filter-item data-category="web development">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
+            <!-- TakTak -->
+            <li class="project-item" data-filter-item data-category="web">
+              <a href="#project-taktak" class="project-card spotlight" data-project-open data-project-id="taktak"
+                aria-label="Open TakTak project details">
+                <figure class="project-media">
+                  <div class="project-cover cover--taktak">
+                    <span class="cover-grid"></span>
+                    <span class="cover-mono">T</span>
+                    <span class="cover-sub">Delivery OS</span>
                   </div>
-                  <img src="./assets/images/beekids-web.png" alt="Beekids Web Platform" loading="lazy">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
                 </figure>
-                <h3 class="project-title">Beekids Web Platform</h3>
-                <p class="project-category">Web development</p>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">TakTak</h3>
+                    <span class="project-year">2026</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.taktak.category">Multi-sector delivery platform</p>
+                  <div class="project-tags">
+                    <span class="chip">Angular 17</span><span class="chip">Spring Boot</span><span class="chip">Stripe</span>
+                  </div>
+                </div>
               </a>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
+            <!-- Beehive CV Studio -->
+            <li class="project-item" data-filter-item data-category="ai">
+              <a href="#project-cv-studio" class="project-card spotlight" data-project-open data-project-id="cv-studio"
+                aria-label="Open Beehive CV Studio project details">
+                <figure class="project-media">
+                  <div class="project-cover cover--ai">
+                    <span class="cover-grid"></span>
+                    <span class="cover-mono">AI</span>
+                    <span class="cover-sub">CV Studio</span>
                   </div>
-                  <img src="./assets/images/project-2.png" alt="Beekids Mobile App" loading="lazy">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
                 </figure>
-                <h3 class="project-title">Beekids Mobile App</h3>
-                <p class="project-category">Applications</p>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beehive CV Studio</h3>
+                    <span class="project-year">2026</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.cv-studio.category">AI résumé conversion engine</p>
+                  <div class="project-tags">
+                    <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Gemini</span>
+                  </div>
+                </div>
               </a>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/project-4.png" alt="Beehive Lodge App" loading="lazy">
+            <!-- Beekids Web -->
+            <li class="project-item" data-filter-item data-category="web">
+              <a href="#project-beekids-web" class="project-card spotlight" data-project-open data-project-id="beekids-web"
+                aria-label="Open Beekids Web Platform project details">
+                <figure class="project-media">
+                  <img src="./assets/images/beekids-web.webp" alt="Beekids Web Platform interface" loading="lazy"
+                    decoding="async" width="1918" height="1139">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
                 </figure>
-                <h3 class="project-title">Beehive Lodge Mobile</h3>
-                <p class="project-category">Applications</p>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beekids Platform</h3>
+                    <span class="project-year">2024</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.beekids-web.category">Education &amp; live streaming</p>
+                  <div class="project-tags">
+                    <span class="chip">Angular 17</span><span class="chip">NgRx</span><span class="chip">LiveKit</span>
+                  </div>
+                </div>
               </a>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/StockHive.png" alt="StockHive App" loading="lazy">
+            <!-- Beekids Mobile -->
+            <li class="project-item" data-filter-item data-category="mobile">
+              <a href="#project-beekids-mobile" class="project-card spotlight" data-project-open data-project-id="beekids-mobile"
+                aria-label="Open Beekids Mobile project details">
+                <figure class="project-media">
+                  <img src="./assets/images/project-2.png" alt="Beekids Mobile app screens" loading="lazy"
+                    decoding="async" width="600" height="450">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
                 </figure>
-                <h3 class="project-title">StockHive Mobile</h3>
-                <p class="project-category">Applications</p>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beekids Mobile</h3>
+                    <span class="project-year">2024</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.beekids-mobile.category">Social learning app</p>
+                  <div class="project-tags">
+                    <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">LiveKit</span>
+                  </div>
+                </div>
               </a>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="web design">
-              <a href="https://www.beekids.tn" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/BeekidsParent.png" alt="Beekids Website" loading="lazy">
+            <!-- Beehive Lodge -->
+            <li class="project-item" data-filter-item data-category="mobile">
+              <a href="#project-beehive-lodge" class="project-card spotlight" data-project-open data-project-id="beehive-lodge"
+                aria-label="Open Beehive Lodge project details">
+                <figure class="project-media">
+                  <img src="./assets/images/project-4.png" alt="Beehive Lodge mobile app screens" loading="lazy"
+                    decoding="async" width="600" height="450">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
                 </figure>
-                <h3 class="project-title">Beekids Website – UI Mockup</h3>
-                <p class="project-category">Web design</p>
-              </a>
-            </li>
-            <!-- Maquette: Beekids Platform -->
-            <li class="project-item active" data-filter-item data-category="web design">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beehive Lodge</h3>
+                    <span class="project-year">2025</span>
                   </div>
-                  <img src="./assets/images/BeekidsAdmin.png" alt="beekids UI Mockup" loading="lazy">
-                </figure>
-                <h3 class="project-title">beekids Platform – UI Mockup</h3>
-                <p class="project-category">Web design</p>
-              </a>
-            </li>
-            <!-- Maquette: Beekids Mobile Me Platform -->
-            <li class="project-item active" data-filter-item data-category="web design">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
+                  <p class="project-category" data-i18n="projects.beehive-lodge.category">Real-estate &amp; booking app</p>
+                  <div class="project-tags">
+                    <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Play Store</span>
                   </div>
-                  <img src="./assets/images/Beekids Mobile.png" alt="beekids UI Mockup" loading="lazy">
-                </figure>
-                <h3 class="project-title">Beekids Mobile – UI Mockup</h3>
-                <p class="project-category">Web design</p>
+                </div>
               </a>
             </li>
 
-            <!-- Maquette: DSMS Web UI -->
-            <li class="project-item active" data-filter-item data-category="web design">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/DSMS.png" alt="DSMS UI/UX Design" loading="lazy">
+            <!-- StockHive -->
+            <li class="project-item" data-filter-item data-category="mobile">
+              <a href="#project-stockhive" class="project-card spotlight" data-project-open data-project-id="stockhive"
+                aria-label="Open StockHive project details">
+                <figure class="project-media">
+                  <img src="./assets/images/StockHive.webp" alt="StockHive app interface" loading="lazy"
+                    decoding="async" width="1540" height="1262">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
                 </figure>
-                <h3 class="project-title">DSMS Web – UI/UX Interface</h3>
-                <p class="project-category">Web design</p>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">StockHive</h3>
+                    <span class="project-year">2025</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.stockhive.category">Stock &amp; asset alerts</p>
+                  <div class="project-tags">
+                    <span class="chip">Flutter</span><span class="chip">WebSocket</span><span class="chip">Docker</span>
+                  </div>
+                </div>
               </a>
             </li>
 
-            <!-- Maquette: Beehive Lodge -->
-            <li class="project-item active" data-filter-item data-category="web design">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/BeehiveLodge.png" alt="Beehive Lodge UI" loading="lazy">
+            <!-- DSMS -->
+            <li class="project-item" data-filter-item data-category="web">
+              <a href="#project-dsms" class="project-card spotlight" data-project-open data-project-id="dsms"
+                aria-label="Open DSMS project details">
+                <figure class="project-media">
+                  <img src="./assets/images/DSMS.webp" alt="DSMS school management platform" loading="lazy"
+                    decoding="async" width="3080" height="2524">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
                 </figure>
-                <h3 class="project-title">Beehive Lodge Mobile – UI Screens</h3>
-                <p class="project-category">Web design</p>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">DSMS</h3>
+                    <span class="project-year">2024</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.dsms.category">School management platform</p>
+                  <div class="project-tags">
+                    <span class="chip">Angular</span><span class="chip">NgRx</span><span class="chip">Jasmine</span>
+                  </div>
+                </div>
               </a>
             </li>
 
+            <!-- Find Me -->
+            <li class="project-item" data-filter-item data-category="ai">
+              <a href="#project-find-me" class="project-card spotlight" data-project-open data-project-id="find-me"
+                aria-label="Open Find Me project details">
+                <figure class="project-media">
+                  <div class="project-cover cover--findme">
+                    <span class="cover-grid"></span>
+                    <span class="cover-mono">FM</span>
+                    <span class="cover-sub">AI recruitment</span>
+                  </div>
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
+                </figure>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Find Me</h3>
+                    <span class="project-year">2024</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.find-me.category">AI recruitment platform</p>
+                  <div class="project-tags">
+                    <span class="chip">Angular</span><span class="chip">Spring Boot</span><span class="chip">AI</span>
+                  </div>
+                </div>
+              </a>
+            </li>
 
+            <!-- Beekids Website -->
+            <li class="project-item" data-filter-item data-category="web">
+              <a href="https://www.beekids.tn" class="project-card spotlight" target="_blank" rel="noopener noreferrer"
+                aria-label="Visit the Beekids website">
+                <figure class="project-media">
+                  <img src="./assets/images/BeekidsParent.webp" alt="Beekids WordPress website" loading="lazy"
+                    decoding="async" width="1440" height="1340">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="open-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.visitSite">Visit site</span>
+                  </span>
+                </figure>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beekids Website</h3>
+                    <span class="project-year">2024</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.beekids-site.category">WordPress showcase site</p>
+                  <div class="project-tags">
+                    <span class="chip">WordPress</span><span class="chip">Elementor</span><span class="chip">SEO</span>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <!-- Beekids Design System -->
+            <li class="project-item" data-filter-item data-category="design">
+              <a href="#project-beekids-design" class="project-card spotlight" data-project-open data-project-id="beekids-design"
+                aria-label="Open Beekids design system project details">
+                <figure class="project-media">
+                  <img src="./assets/images/BeekidsAdmin.webp" alt="Beekids admin design system" loading="lazy"
+                    decoding="async" width="1540" height="1377">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
+                </figure>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beekids Design System</h3>
+                    <span class="project-year">2024</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.beekids-design.category">Product &amp; admin UI</p>
+                  <div class="project-tags">
+                    <span class="chip">Figma</span><span class="chip">Design system</span><span class="chip">UI/UX</span>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <!-- Beehive Lodge UI -->
+            <li class="project-item" data-filter-item data-category="design">
+              <a href="#project-beehive-lodge-ui" class="project-card spotlight" data-project-open data-project-id="beehive-lodge-ui"
+                aria-label="Open Beehive Lodge UI project details">
+                <figure class="project-media">
+                  <img src="./assets/images/BeehiveLodge.webp" alt="Beehive Lodge mobile UI screens" loading="lazy"
+                    decoding="async" width="1540" height="1262">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
+                </figure>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beehive Lodge UI</h3>
+                    <span class="project-year">2025</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.beehive-lodge-ui.category">Mobile booking experience</p>
+                  <div class="project-tags">
+                    <span class="chip">Figma</span><span class="chip">Mobile UI</span><span class="chip">Prototype</span>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <!-- Beekids Mobile UI -->
+            <li class="project-item" data-filter-item data-category="design">
+              <a href="#project-beekids-mobile-ui" class="project-card spotlight" data-project-open data-project-id="beekids-mobile-ui"
+                aria-label="Open Beekids Mobile UI project details">
+                <figure class="project-media">
+                  <img src="./assets/images/beekids-mobile-ui.webp" alt="Beekids mobile UI mockups" loading="lazy"
+                    decoding="async" width="1540" height="1262">
+                  <span class="project-overlay">
+                    <span class="project-open-icon"><ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
+                    <span class="project-open-label" data-i18n="actions.viewCase">View case</span>
+                  </span>
+                </figure>
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">Beekids Mobile UI</h3>
+                    <span class="project-year">2024</span>
+                  </div>
+                  <p class="project-category" data-i18n="projects.beekids-mobile-ui.category">Feed, chat &amp; onboarding</p>
+                  <div class="project-tags">
+                    <span class="chip">Figma</span><span class="chip">Mobile UI</span><span class="chip">UI/UX</span>
+                  </div>
+                </div>
+              </a>
+            </li>
           </ul>
-
         </section>
 
       </article>
 
+      <!-- ==========================================================
+           BLOG
+      =========================================================== -->
+      <article class="blog" data-page="blog">
 
+        <header class="page-head" data-reveal>
+          <p class="eyebrow" data-i18n="blog.eyebrow">Notes &amp; lessons</p>
+          <h2 class="h2 article-title" data-i18n="blog.title">Blog</h2>
+          <p class="page-subtitle" data-i18n="blog.subtitle">
+            Insights, experiences and thoughts on development.
+          </p>
+        </header>
 
+        <section class="blog-posts">
+          <ul class="blog-posts-list">
 
+            <!-- Post 1 -->
+            <li class="blog-post-item featured-post" data-reveal>
+              <a href="#blog-germany" class="blog-card" data-blog-item>
+                <figure class="blog-banner-box">
+                  <div class="blog-badge featured-badge" data-i18n="blog.badges.featured">Featured</div>
+                  <img src="./assets/images/blog-coding-deutschland.webp"
+                    alt="How I plan to move to Germany as a developer" loading="lazy" decoding="async"
+                    data-blog-img>
+                  <span class="blog-overlay">
+                    <ion-icon name="arrow-forward-outline" class="read-more-icon" aria-hidden="true"></ion-icon>
+                  </span>
+                </figure>
 
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <span class="blog-category career" data-i18n="blog.categories.career">Career</span>
+                    <span class="blog-date"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+                      <time datetime="2026-06-18" data-blog-date>June 18, 2026</time></span>
+                    <span class="read-time"><ion-icon name="time-outline" aria-hidden="true"></ion-icon> 5 min read</span>
+                  </div>
 
-      <!--
-        - #BLOG
-      -->
+                  <h3 class="h3 blog-item-title" data-blog-title>How I Plan to Move to Germany as a Developer</h3>
 
-<!--
-  - #BLOG
--->
+                  <p class="blog-text" data-blog-excerpt>
+                    My preparation for job hunting and relocation to Germany as a Full Stack &amp; DevOps developer
+                    from Tunisia — what worked, what I changed and what I would do differently.
+                  </p>
 
-<article class="blog" data-page="blog">
+                  <div class="blog-footer">
+                    <div class="author-info">
+                      <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
+                      <span class="author-name">Makram Ben Rhouma</span>
+                    </div>
+                    <span class="read-more" data-i18n="actions.readMore">Read more</span>
+                  </div>
 
-  <header>
-    <h2 class="h2 article-title" data-i18n="blog.title">Blog</h2>
-    <p class="blog-subtitle" data-i18n="blog.subtitle">Insights, experiences, and thoughts on development</p>
-  </header>
+                  <div class="blog-full-content" hidden data-blog-content>
+                    <p>Moving to Germany as a developer has been a goal of mine for a while. As a Full Stack &amp;
+                      DevOps developer from Tunisia with 3+ years of experience, I have been preparing this transition
+                      deliberately rather than waiting for the perfect moment.</p>
 
-  <section class="blog-posts">
+                    <h4>Why Germany?</h4>
+                    <p>Germany combines a strong engineering culture, a healthy tech ecosystem and a real focus on
+                      work-life balance. The market rewards developers who can own a product end to end — exactly the
+                      profile I have built across web, mobile, AI and DevOps.</p>
 
-    <ul class="blog-posts-list">
+                    <h4>My preparation strategy</h4>
+                    <ul>
+                      <li><strong>Language:</strong> German B1 today, working towards B2 with weekly speaking practice.</li>
+                      <li><strong>Depth over breadth:</strong> Angular, Spring Boot, Flutter, Python and Docker, backed
+                        by measurable project outcomes.</li>
+                      <li><strong>Portfolio:</strong> Real products, real metrics and public case studies instead of
+                        tutorial projects.</li>
+                      <li><strong>Network:</strong> Connecting with German tech communities, recruiters and developers.</li>
+                    </ul>
 
-      <!-- Featured Post -->
-      <li class="blog-post-item featured-post">
-        <a href="#" data-blog-item>
-          <figure class="blog-banner-box">
-            <div class="blog-badge featured-badge">Featured</div>
-            <img src="./assets/images/blog-coding-deutschland.webp"
-              alt="How I Plan to Move to Germany as a Developer" loading="lazy" data-blog-img>
-            <div class="blog-overlay">
-              <ion-icon name="arrow-forward-outline" class="read-more-icon"></ion-icon>
-            </div>
-          </figure>
+                    <h4>What I focus on technically</h4>
+                    <ul>
+                      <li>Frontend: Angular 17+, React, TypeScript, NgRx and SCSS.</li>
+                      <li>Backend: Java 21, Spring Boot 3.5, Node.js and Python/FastAPI.</li>
+                      <li>Mobile: Flutter with Firebase, MVVM and store releases.</li>
+                      <li>DevOps: Docker, CI/CD pipelines, SonarQube and HashiCorp Vault.</li>
+                    </ul>
 
-          <div class="blog-content">
-            <div class="blog-meta">
-              <span class="blog-category career">Career</span>
-              <span class="blog-date">
-                <ion-icon name="calendar-outline"></ion-icon>
-                <time datetime="2025-06-18" data-blog-date>June 18, 2025</time>
+                    <p>The journey is demanding, but a clear plan makes it manageable. I will keep sharing what I
+                      learn along the way.</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <!-- Post 2 -->
+            <li class="blog-post-item" data-reveal>
+              <a href="#blog-figma-vs-xd" class="blog-card" data-blog-item>
+                <figure class="blog-banner-box">
+                  <div class="blog-badge trending-badge" data-i18n="blog.badges.trending">Trending</div>
+                  <img src="./assets/images/blog-figma-vs-xd.jpg"
+                    alt="Figma versus Adobe XD comparison" loading="lazy" decoding="async" data-blog-img>
+                  <span class="blog-overlay">
+                    <ion-icon name="arrow-forward-outline" class="read-more-icon" aria-hidden="true"></ion-icon>
+                  </span>
+                </figure>
+
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <span class="blog-category uiux" data-i18n="blog.categories.uiux">UI/UX</span>
+                    <span class="blog-date"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+                      <time datetime="2026-05-02" data-blog-date>May 2, 2026</time></span>
+                    <span class="read-time"><ion-icon name="time-outline" aria-hidden="true"></ion-icon> 3 min read</span>
+                  </div>
+
+                  <h3 class="h3 blog-item-title" data-blog-title>Figma vs Adobe XD: What I Actually Use</h3>
+
+                  <p class="blog-text" data-blog-excerpt>
+                    A real-world comparison between Figma and Adobe XD from my design workflow across mobile and
+                    web apps.
+                  </p>
+
+                  <div class="blog-footer">
+                    <div class="author-info">
+                      <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
+                      <span class="author-name">Makram Ben Rhouma</span>
+                    </div>
+                    <span class="read-more" data-i18n="actions.readMore">Read more</span>
+                  </div>
+
+                  <div class="blog-full-content" hidden data-blog-content>
+                    <p>As a UI/UX designer working on both web and mobile projects, I have used both Figma and Adobe XD
+                      extensively. Here is my honest comparison based on real project experience.</p>
+
+                    <h4>Figma: my go-to choice</h4>
+                    <ul>
+                      <li><strong>Collaboration:</strong> real-time collaboration is seamless.</li>
+                      <li><strong>Components:</strong> advanced variants and a mature design-system workflow.</li>
+                      <li><strong>Plugins:</strong> an extensive ecosystem that saves hours.</li>
+                      <li><strong>Web-based:</strong> works everywhere without installation.</li>
+                    </ul>
+
+                    <h4>Adobe XD: still relevant</h4>
+                    <ul>
+                      <li><strong>Performance:</strong> comfortable with large files.</li>
+                      <li><strong>Adobe integration:</strong> great alongside Photoshop and Illustrator.</li>
+                      <li><strong>Prototyping:</strong> solid interaction and voice prototyping features.</li>
+                    </ul>
+
+                    <h4>My workflow</h4>
+                    <p>For projects such as Beekids Mobile and Beehive Lodge, I use Figma for wireframes, high-fidelity
+                      mockups, design systems and developer handoff.</p>
+
+                    <p><strong>Verdict:</strong> Figma wins for collaboration and modern product workflows, while XD
+                      remains a solid option for solo work inside the Adobe ecosystem.</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <!-- Post 3 -->
+            <li class="blog-post-item" data-reveal>
+              <a href="#blog-flutter-performance" class="blog-card" data-blog-item>
+                <figure class="blog-banner-box">
+                  <div class="blog-badge new-badge" data-i18n="blog.badges.new">New</div>
+                  <img src="./assets/images/blog-flutter-performance.jpg"
+                    alt="Flutter performance tips" loading="lazy" decoding="async" data-blog-img>
+                  <span class="blog-overlay">
+                    <ion-icon name="arrow-forward-outline" class="read-more-icon" aria-hidden="true"></ion-icon>
+                  </span>
+                </figure>
+
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <span class="blog-category mobile" data-i18n="blog.categories.mobile">Mobile</span>
+                    <span class="blog-date"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+                      <time datetime="2026-04-10" data-blog-date>April 10, 2026</time></span>
+                    <span class="read-time"><ion-icon name="time-outline" aria-hidden="true"></ion-icon> 4 min read</span>
+                  </div>
+
+                  <h3 class="h3 blog-item-title" data-blog-title>Flutter Performance Tips I Learned</h3>
+
+                  <p class="blog-text" data-blog-excerpt>
+                    What actually improved the performance of my Flutter apps such as Beekids Mobile and StockHive.
+                  </p>
+
+                  <div class="blog-footer">
+                    <div class="author-info">
+                      <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
+                      <span class="author-name">Makram Ben Rhouma</span>
+                    </div>
+                    <span class="read-more" data-i18n="actions.readMore">Read more</span>
+                  </div>
+
+                  <div class="blog-full-content" hidden data-blog-content>
+                    <p>Building real Flutter apps like Beekids Mobile and StockHive taught me valuable performance
+                      lessons. Here are the optimisations that made the biggest impact.</p>
+
+                    <h4>1. Widget optimisation</h4>
+                    <ul>
+                      <li><strong>const constructors:</strong> prevent unnecessary rebuilds.</li>
+                      <li><strong>ListView.builder:</strong> essential for long lists.</li>
+                      <li><strong>RepaintBoundary:</strong> isolate expensive widgets.</li>
+                    </ul>
+
+                    <h4>2. State management</h4>
+                    <ul>
+                      <li><strong>Provider:</strong> used for shared state.</li>
+                      <li><strong>Local state:</strong> kept widget-specific state local.</li>
+                      <li><strong>StreamBuilder:</strong> used for real-time chat features.</li>
+                    </ul>
+
+                    <h4>3. Image optimisation</h4>
+                    <ul>
+                      <li><strong>Cached network images:</strong> reduced loading times.</li>
+                      <li><strong>Compression:</strong> optimised file sizes.</li>
+                      <li><strong>Lazy loading:</strong> load images only when needed.</li>
+                    </ul>
+
+                    <h4>4. Firebase integration</h4>
+                    <ul>
+                      <li><strong>Firestore pagination:</strong> load data in chunks.</li>
+                      <li><strong>Offline persistence:</strong> a better experience on weak networks.</li>
+                      <li><strong>Cloud Functions:</strong> offload heavy processing.</li>
+                    </ul>
+
+                    <p>These changes reduced startup time by around 40% and made scrolling noticeably smoother.</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <!-- Post 4 -->
+            <li class="blog-post-item" data-reveal>
+              <a href="#blog-cv-germany" class="blog-card" data-blog-item>
+                <figure class="blog-banner-box">
+                  <div class="blog-badge tips-badge" data-i18n="blog.badges.tips">Tips</div>
+                  <img src="./assets/images/blog-cv-germany.png" alt="Building a German-style developer resume"
+                    loading="lazy" decoding="async" data-blog-img>
+                  <span class="blog-overlay">
+                    <ion-icon name="arrow-forward-outline" class="read-more-icon" aria-hidden="true"></ion-icon>
+                  </span>
+                </figure>
+
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <span class="blog-category jobtips" data-i18n="blog.categories.jobtips">Job tips</span>
+                    <span class="blog-date"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+                      <time datetime="2026-03-01" data-blog-date>March 1, 2026</time></span>
+                    <span class="read-time"><ion-icon name="time-outline" aria-hidden="true"></ion-icon> 6 min read</span>
+                  </div>
+
+                  <h3 class="h3 blog-item-title" data-blog-title>Building a German-Style Developer Resume</h3>
+
+                  <p class="blog-text" data-blog-excerpt>
+                    What I learned after testing my CV on resume tools and applying to jobs in Germany as a
+                    polyvalent developer.
+                  </p>
+
+                  <div class="blog-footer">
+                    <div class="author-info">
+                      <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
+                      <span class="author-name">Makram Ben Rhouma</span>
+                    </div>
+                    <span class="read-more" data-i18n="actions.readMore">Read more</span>
+                  </div>
+
+                  <div class="blog-full-content" hidden data-blog-content>
+                    <p>Creating a resume for the German job market requires understanding cultural expectations and
+                      technical requirements. Here is what I learned through research and real applications.</p>
+
+                    <h4>German resume essentials</h4>
+                    <ul>
+                      <li><strong>Professional photo:</strong> a high-quality headshot is still expected.</li>
+                      <li><strong>Personal details:</strong> more detailed than US resumes.</li>
+                      <li><strong>Chronological order:</strong> most recent experience first.</li>
+                      <li><strong>Length:</strong> 2–3 pages is acceptable for experienced developers.</li>
+                    </ul>
+
+                    <h4>Technical skills section</h4>
+                    <ul>
+                      <li><strong>Languages and frameworks:</strong> version numbers and project context.</li>
+                      <li><strong>Tools:</strong> Docker, CI/CD, testing and monitoring.</li>
+                      <li><strong>Certifications:</strong> include completion dates.</li>
+                    </ul>
+
+                    <h4>Project descriptions</h4>
+                    <ul>
+                      <li><strong>Stack:</strong> complete list of technologies used.</li>
+                      <li><strong>Team size:</strong> your role in team projects.</li>
+                      <li><strong>Results:</strong> quantifiable achievements and business impact.</li>
+                      <li><strong>Duration:</strong> project timeline.</li>
+                    </ul>
+
+                    <h4>Language skills</h4>
+                    <ul>
+                      <li><strong>German:</strong> B1, working towards B2.</li>
+                      <li><strong>English:</strong> B2 professional.</li>
+                      <li><strong>French:</strong> B2 professional.</li>
+                      <li><strong>Arabic:</strong> native.</li>
+                    </ul>
+
+                    <h4>Cover letter tips</h4>
+                    <ul>
+                      <li><strong>Formal structure:</strong> follow the traditional business letter format.</li>
+                      <li><strong>Company research:</strong> show knowledge of the company.</li>
+                      <li><strong>Motivation:</strong> explain why Germany and why this team.</li>
+                      <li><strong>Value:</strong> what you bring to the role, with examples.</li>
+                    </ul>
+
+                    <p><strong>Key takeaway:</strong> German employers value thoroughness and attention to detail.
+                      Invest time in a clear, well-structured resume that tells your professional story.</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+          </ul>
+        </section>
+
+      </article>
+
+      <!-- ==========================================================
+           CONTACT
+      =========================================================== -->
+      <article class="contact" data-page="contact">
+
+        <header class="page-head" data-reveal>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Say hello</p>
+          <h2 class="h2 article-title" data-i18n="contact.title">Contact</h2>
+          <p class="page-subtitle" data-i18n="contact.subtitle">
+            Have a project, a role or an idea? Let's build something useful.
+          </p>
+        </header>
+
+        <div class="contact-layout">
+          <div class="contact-info-col">
+            <a class="contact-card spotlight" href="mailto:makram.benrhouma@gmail.com" data-reveal>
+              <span class="contact-icon"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></span>
+              <span>
+                <span class="contact-label" data-i18n="email">Email</span>
+                <strong>makram.benrhouma@gmail.com</strong>
               </span>
-              <span class="read-time">
-                <ion-icon name="time-outline"></ion-icon>
-                5 min read
+              <ion-icon class="contact-arrow" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+            </a>
+
+            <a class="contact-card spotlight" href="tel:+21629290967" data-reveal>
+              <span class="contact-icon"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></span>
+              <span>
+                <span class="contact-label" data-i18n="phone">Phone</span>
+                <strong>+216 29 290 967</strong>
+              </span>
+              <ion-icon class="contact-arrow" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+            </a>
+
+            <div class="contact-card spotlight" data-reveal>
+              <span class="contact-icon"><ion-icon name="location-outline" aria-hidden="true"></ion-icon></span>
+              <span>
+                <span class="contact-label" data-i18n="location">Location</span>
+                <strong>Tunis, Tunisia · <span data-local-time>--:--</span></strong>
               </span>
             </div>
 
-            <h3 class="h3 blog-item-title" data-blog-title>How I Plan to Move to Germany as a Developer</h3>
-
-            <p class="blog-text" data-blog-excerpt>
-              In this blog post, I share my preparation for job hunting and relocation to Germany as a Full Stack
-              / Flutter developer from Tunisia.
-            </p>
-
-            <div class="blog-footer">
-              <div class="author-info">
-                <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
-                <span class="author-name">Makram Ben Rhouma</span>
-              </div>
-              <span class="read-more">Read More</span>
+            <div class="contact-card contact-card--accent spotlight" data-reveal>
+              <span class="contact-icon"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon></span>
+              <span>
+                <span class="contact-label" data-i18n="contact.availabilityLabel">Availability</span>
+                <strong data-i18n="contact.availabilityValue">Open to work · Germany · Remote</strong>
+              </span>
+              <span class="pulse" aria-hidden="true"></span>
             </div>
 
-            <!-- Hidden full content for modal -->
-            <div class="blog-full-content" style="display: none;" data-blog-content>
-              <p>Moving to Germany as a developer has been a dream of mine for quite some time. As a Full Stack and Flutter developer from Tunisia, I've been strategically preparing for this transition over the past year.</p>
-              
-              <h4>Why Germany?</h4>
-              <p>Germany offers incredible opportunities for tech professionals, with a thriving startup ecosystem, excellent work-life balance, and strong engineering culture. The country's focus on innovation and digital transformation aligns perfectly with my career goals.</p>
-              
-              <h4>My Preparation Strategy</h4>
-              <ul>
-                <li><strong>Language Learning:</strong> Currently at B1 level in German, working towards B2</li>
-                <li><strong>Skill Enhancement:</strong> Focusing on Angular, Spring Boot, and Flutter</li>
-                <li><strong>Portfolio Development:</strong> Building projects that showcase real-world applications</li>
-                <li><strong>Networking:</strong> Connecting with German tech communities and professionals</li>
-              </ul>
-              
-              <h4>Technical Skills Focus</h4>
-              <p>I've been concentrating on technologies that are in high demand in the German market:</p>
-              <ul>
-                <li>Frontend: Angular 17+, TypeScript, SCSS</li>
-                <li>Backend: Java Spring Boot, REST APIs</li>
-                <li>Mobile: Flutter with Firebase integration</li>
-                <li>UI/UX: Figma for modern design systems</li>
-              </ul>
-              
-              <p>The journey isn't easy, but I'm committed to making this transition successful. Stay tuned for updates on my progress!</p>
+            <div class="contact-socials" data-reveal>
+              <a href="https://github.com/makram-rhouma" target="_blank" rel="noopener noreferrer"
+                class="social-pill"><ion-icon name="logo-github" aria-hidden="true"></ion-icon> GitHub</a>
+              <a href="https://www.linkedin.com/in/makrem-ben-rhouma-201840204/" target="_blank"
+                rel="noopener noreferrer" class="social-pill"><ion-icon name="logo-linkedin"
+                  aria-hidden="true"></ion-icon> LinkedIn</a>
             </div>
           </div>
-        </a>
-      </li>
 
-      <!-- Post 2 -->
-      <li class="blog-post-item">
-        <a href="#" data-blog-item>
-          <figure class="blog-banner-box">
-            <div class="blog-badge trending-badge">Trending</div>
-            <img src="./assets/images/blog-figma-vs-xd.jpg"
-              alt="Figma vs Adobe XD: What I Actually Use in My Projects" loading="lazy" data-blog-img>
-            <div class="blog-overlay">
-              <ion-icon name="arrow-forward-outline" class="read-more-icon"></ion-icon>
-            </div>
-          </figure>
-
-          <div class="blog-content">
-            <div class="blog-meta">
-              <span class="blog-category uiux">UI/UX</span>
-              <span class="blog-date">
-                <ion-icon name="calendar-outline"></ion-icon>
-                <time datetime="2025-05-02" data-blog-date>May 2, 2025</time>
-              </span>
-              <span class="read-time">
-                <ion-icon name="time-outline"></ion-icon>
-                3 min read
-              </span>
-            </div>
-
-            <h3 class="h3 blog-item-title" data-blog-title>Figma vs Adobe XD: What I Actually Use</h3>
-
-            <p class="blog-text" data-blog-excerpt>
-              A real-world comparison between Figma and Adobe XD from my design workflow across mobile and web
-              apps.
+          <section class="contact-form panel" data-reveal>
+            <h3 class="h3 form-title" data-i18n="contact.formTitle">Send a message</h3>
+            <p class="form-subtitle" data-i18n="contact.formSubtitle">
+              I usually reply within 24 hours.
             </p>
 
-            <div class="blog-footer">
-              <div class="author-info">
-                <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
-                <span class="author-name">Makram Ben Rhouma</span>
+            <form action="https://formspree.io/f/xpwrjbnv" method="POST" class="form" data-form>
+              <div class="input-wrapper">
+                <label class="field">
+                  <span class="field-label" data-i18n="contact.fullName">Full name</span>
+                  <input type="text" name="fullname" class="form-input" placeholder="Your name" required
+                    data-form-input data-i18n-placeholder="contact.fullNamePlaceholder">
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-i18n="contact.emailAddress">Email address</span>
+                  <input type="email" name="email" class="form-input" placeholder="you@example.com" required
+                    data-form-input data-i18n-placeholder="contact.emailPlaceholder">
+                </label>
               </div>
-              <span class="read-more">Read More</span>
-            </div>
 
-            <!-- Hidden full content for modal -->
-            <div class="blog-full-content" style="display: none;" data-blog-content>
-              <p>As a UI/UX designer working on both web and mobile projects, I've extensively used both Figma and Adobe XD. Here's my honest comparison based on real project experience.</p>
-              
-              <h4>Figma: My Go-To Choice</h4>
-              <p>Figma has become my primary design tool for several reasons:</p>
-              <ul>
-                <li><strong>Collaboration:</strong> Real-time collaboration is seamless</li>
-                <li><strong>Components:</strong> Advanced component system with variants</li>
-                <li><strong>Plugins:</strong> Extensive plugin ecosystem</li>
-                <li><strong>Web-based:</strong> Works on any platform without installation</li>
-              </ul>
-              
-              <h4>Adobe XD: Still Relevant</h4>
-              <p>XD still has its strengths:</p>
-              <ul>
-                <li><strong>Performance:</strong> Faster with large files</li>
-                <li><strong>Adobe Integration:</strong> Great with other Adobe products</li>
-                <li><strong>Voice Prototyping:</strong> Unique voice interaction features</li>
-              </ul>
-              
-              <h4>My Workflow</h4>
-              <p>For projects like Beekids Mobile and Beehive Lodge, I use Figma for:</p>
-              <ul>
-                <li>Initial wireframing and user flows</li>
-                <li>High-fidelity mockups</li>
-                <li>Design system creation</li>
-                <li>Developer handoff</li>
-              </ul>
-              
-              <p><strong>Verdict:</strong> Figma wins for team collaboration and modern design workflows, but XD remains solid for solo projects.</p>
-            </div>
-          </div>
-        </a>
-      </li>
+              <label class="field">
+                <span class="field-label" data-i18n="contact.subject">Subject</span>
+                <input type="text" name="subject" class="form-input" placeholder="What is it about?"
+                  data-form-input data-i18n-placeholder="contact.subjectPlaceholder">
+              </label>
 
-      <!-- Post 3 -->
-      <li class="blog-post-item">
-        <a href="#" data-blog-item>
-          <figure class="blog-banner-box">
-            <div class="blog-badge new-badge">New</div>
-            <img src="./assets/images/blog-flutter-performance.jpg.jpg"
-              alt="Flutter Performance Tips I Learned Building Real Apps" loading="lazy" data-blog-img>
-            <div class="blog-overlay">
-              <ion-icon name="arrow-forward-outline" class="read-more-icon"></ion-icon>
-            </div>
+              <label class="field">
+                <span class="field-label" data-i18n="contact.message">Message</span>
+                <textarea name="message" class="form-input" placeholder="Tell me about your project or role"
+                  required data-form-input data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+              </label>
+
+              <button class="form-btn" type="submit" data-form-btn>
+                <ion-icon name="paper-plane-outline" aria-hidden="true"></ion-icon>
+                <span data-form-btn-text data-i18n="contact.sendMessage">Send message</span>
+              </button>
+
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+
+        <section class="mapbox" data-reveal>
+          <figure>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6386.278236303993!2d10.240456677605161!3d36.83914411854644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m3!3e0!4m0!4m0!5e0!3m2!1sfr!2stn!4v1750432152187!5m2!1sfr!2stn"
+              width="400" height="300" loading="lazy" title="Tunis, Tunisia on Google Maps"></iframe>
           </figure>
-
-          <div class="blog-content">
-            <div class="blog-meta">
-              <span class="blog-category mobile">Mobile</span>
-              <span class="blog-date">
-                <ion-icon name="calendar-outline"></ion-icon>
-                <time datetime="2025-04-10" data-blog-date>April 10, 2025</time>
-              </span>
-              <span class="read-time">
-                <ion-icon name="time-outline"></ion-icon>
-                4 min read
-              </span>
-            </div>
-
-            <h3 class="h3 blog-item-title" data-blog-title>Flutter Performance Tips I Learned</h3>
-
-            <p class="blog-text" data-blog-excerpt>
-              Here's what actually improved the performance of my Flutter apps like Beekids Mobile and StockHive.
-            </p>
-
-            <div class="blog-footer">
-              <div class="author-info">
-                <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
-                <span class="author-name">Makram Ben Rhouma</span>
-              </div>
-              <span class="read-more">Read More</span>
-            </div>
-
-            <!-- Hidden full content for modal -->
-            <div class="blog-full-content" style="display: none;" data-blog-content>
-              <p>Building real-world Flutter apps like Beekids Mobile and StockHive taught me valuable performance lessons. Here are the optimizations that made the biggest impact.</p>
-              
-              <h4>1. Widget Optimization</h4>
-              <ul>
-                <li><strong>Use const constructors:</strong> Prevents unnecessary rebuilds</li>
-                <li><strong>ListView.builder:</strong> For large lists, always use builder pattern</li>
-                <li><strong>RepaintBoundary:</strong> Isolate expensive widgets</li>
-              </ul>
-              
-              <h4>2. State Management</h4>
-              <p>Proper state management was crucial for Beekids Mobile:</p>
-              <ul>
-                <li><strong>Provider pattern:</strong> Used for global state</li>
-                <li><strong>Local state:</strong> Kept widget-specific state local</li>
-                <li><strong>Stream builders:</strong> For real-time chat features</li>
-              </ul>
-              
-              <h4>3. Image Optimization</h4>
-              <ul>
-                <li><strong>Cached network images:</strong> Reduced loading times</li>
-                <li><strong>Image compression:</strong> Optimized file sizes</li>
-                <li><strong>Lazy loading:</strong> Load images only when needed</li>
-              </ul>
-              
-              <h4>4. Firebase Integration</h4>
-              <p>For real-time features in Beekids:</p>
-              <ul>
-                <li><strong>Firestore pagination:</strong> Load data in chunks</li>
-                <li><strong>Offline persistence:</strong> Better user experience</li>
-                <li><strong>Cloud Functions:</strong> Offload heavy processing</li>
-              </ul>
-              
-              <p>These optimizations reduced app startup time by 40% and improved scroll performance significantly.</p>
-            </div>
+          <div class="map-caption">
+            <ion-icon name="navigate-outline" aria-hidden="true"></ion-icon>
+            <span>Tunis, Tunisia · GMT+1</span>
           </div>
+        </section>
+
+      </article>
+
+      <footer class="site-footer">
+        <p>© <span data-year>2026</span> Makram Ben Rhouma. <span data-i18n="footer.built">Built with care in Tunis.</span></p>
+        <button class="back-top-link" data-back-top>
+          <span data-i18n="actions.backToTop">Back to top</span>
+          <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </footer>
+
+    </div>
+  </main>
+
+  <button class="back-top-fab" data-back-top aria-label="Back to top">
+    <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>
+  </button>
+
+  <!-- ==========================================================
+       MODALS
+  =========================================================== -->
+
+  <!-- Testimonials modal -->
+  <div class="modal-container" data-modal-container>
+    <div class="overlay" data-overlay></div>
+
+    <section class="testimonials-modal panel" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-title">
+      <button class="modal-close-btn" data-modal-close-btn aria-label="Close testimonial">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="modal-img-wrapper">
+        <figure class="modal-avatar-box">
+          <img src="./assets/images/avatar-1.png" alt="" width="80" height="80" data-modal-img>
+        </figure>
+        <span class="quote-mark" aria-hidden="true">“</span>
+      </div>
+
+      <div class="modal-content">
+        <h4 class="h3 modal-title" id="testimonial-modal-title" data-modal-title>Testimonial</h4>
+        <p class="modal-kicker">Client testimonial</p>
+        <div class="modal-text" data-modal-text></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Project modal -->
+  <div class="modal-container project-modal-container" data-project-modal>
+    <div class="overlay" data-project-overlay></div>
+
+    <section class="project-modal panel" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <button class="modal-close-btn" data-project-close aria-label="Close project">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <div class="project-modal-media">
+        <img src="" alt="" data-project-img>
+        <div class="project-modal-cover" data-project-cover>
+          <span class="cover-grid"></span>
+          <span class="cover-mono" data-project-cover-mono></span>
+          <span class="cover-sub" data-project-cover-sub></span>
+        </div>
+      </div>
+
+      <div class="project-modal-body">
+        <div class="project-modal-meta">
+          <span class="chip chip--gold" data-project-category></span>
+          <span class="chip" data-project-year></span>
+        </div>
+        <h3 class="h3" id="project-modal-title" data-project-title></h3>
+        <p class="project-modal-desc" data-project-description></p>
+        <ul class="project-highlights" data-project-highlights></ul>
+        <div class="project-modal-stack">
+          <p class="eyebrow eyebrow--sm" data-i18n="portfolio.stack">Stack</p>
+          <div class="chip-row" data-project-stack></div>
+        </div>
+        <a class="btn btn-primary project-modal-link" href="https://github.com/makram-rhouma" target="_blank" rel="noopener noreferrer"
+          data-project-link>
+          <span data-i18n="actions.visitProject">Visit project</span>
+          <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
         </a>
-      </li>
+      </div>
+    </section>
+  </div>
 
-      <!-- Post 4 -->
-      <li class="blog-post-item">
-        <a href="#" data-blog-item>
-          <figure class="blog-banner-box">
-            <div class="blog-badge tips-badge">Tips</div>
-            <img src="./assets/images/blog-cv-germany.png" alt="Building a German-Style Developer Resume"
-              loading="lazy" data-blog-img>
-            <div class="blog-overlay">
-              <ion-icon name="arrow-forward-outline" class="read-more-icon"></ion-icon>
-            </div>
-          </figure>
-
-          <div class="blog-content">
-            <div class="blog-meta">
-              <span class="blog-category jobtips">Job Tips</span>
-              <span class="blog-date">
-                <ion-icon name="calendar-outline"></ion-icon>
-                <time datetime="2025-06-01" data-blog-date>June 1, 2025</time>
-              </span>
-              <span class="read-time">
-                <ion-icon name="time-outline"></ion-icon>
-                6 min read
-              </span>
-            </div>
-
-            <h3 class="h3 blog-item-title" data-blog-title>Building a German-Style Developer Resume</h3>
-
-            <p class="blog-text" data-blog-excerpt>
-              What I learned after testing my CV on ResumeMaker & ChatGPT to apply to jobs in Germany as a
-              polyvalent profile.
-            </p>
-
-            <div class="blog-footer">
-              <div class="author-info">
-                <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" class="author-avatar">
-                <span class="author-name">Makram Ben Rhouma</span>
-              </div>
-              <span class="read-more">Read More</span>
-            </div>
-
-            <!-- Hidden full content for modal -->
-            <div class="blog-full-content" style="display: none;" data-blog-content>
-              <p>Creating a resume for the German job market requires understanding cultural expectations and technical requirements. Here's what I learned through research and AI assistance.</p>
-              
-              <h4>German Resume Essentials</h4>
-              <ul>
-                <li><strong>Professional Photo:</strong> Include a high-quality headshot</li>
-                <li><strong>Personal Details:</strong> More detailed than US resumes</li>
-                <li><strong>Chronological Order:</strong> Most recent experience first</li>
-                <li><strong>Length:</strong> 2-3 pages is acceptable</li>
-              </ul>
-              
-              <h4>Technical Skills Section</h4>
-              <p>For developer roles, be specific about:</p>
-              <ul>
-                <li><strong>Programming Languages:</strong> Years of experience with each</li>
-                <li><strong>Frameworks:</strong> Version numbers and project context</li>
-                <li><strong>Tools & Technologies:</strong> Development environment preferences</li>
-                <li><strong>Certifications:</strong> Include completion dates</li>
-              </ul>
-              
-              <h4>Project Descriptions</h4>
-              <p>German employers value detailed project information:</p>
-              <ul>
-                <li><strong>Technology Stack:</strong> Complete list of technologies used</li>
-                <li><strong>Team Size:</strong> Your role in team projects</li>
-                <li><strong>Results:</strong> Quantifiable achievements</li>
-                <li><strong>Duration:</strong> Project timeline</li>
-              </ul>
-                            <h4>Language Skills</h4>
-              <p>Use the European framework:</p>
-              <ul>
-                <li><strong>German:</strong> B1 (learning towards B2)</li>
-                <li><strong>English:</strong> C1 (professional working proficiency)</li>
-                <li><strong>French:</strong> B2 (conversational)</li>
-                <li><strong>Arabic:</strong> Native speaker</li>
-              </ul>
-              
-              <h4>Cover Letter Tips</h4>
-              <p>The German cover letter (Anschreiben) is crucial:</p>
-              <ul>
-                <li><strong>Formal Structure:</strong> Follow traditional business letter format</li>
-                <li><strong>Company Research:</strong> Show knowledge of the company</li>
-                <li><strong>Motivation:</strong> Explain why you want to work in Germany</li>
-                <li><strong>Value Proposition:</strong> What you bring to the role</li>
-              </ul>
-              
-              <h4>AI Tools I Used</h4>
-              <ul>
-                <li><strong>ChatGPT:</strong> Resume structure and content optimization</li>
-                <li><strong>ResumeMaker:</strong> ATS-friendly formatting</li>
-                <li><strong>Grammarly:</strong> Language polishing</li>
-                <li><strong>LinkedIn:</strong> Networking and company research</li>
-              </ul>
-              
-              <p><strong>Key Takeaway:</strong> German employers value thoroughness and attention to detail. Invest time in creating a comprehensive, well-structured resume that tells your professional story clearly.</p>
-            </div>
-          </div>
-        </a>
-      </li>
-
-    </ul>
-
-  </section>
-
-  <!-- Blog Modal -->
+  <!-- Blog modal -->
   <div class="blog-modal-container" data-blog-modal-container>
     <div class="overlay" data-blog-overlay></div>
 
-    <section class="blog-modal">
-      <button class="modal-close-btn" data-blog-modal-close-btn>
-        <ion-icon name="close-outline"></ion-icon>
+    <section class="blog-modal panel" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title">
+      <button class="modal-close-btn" data-blog-modal-close-btn aria-label="Close article">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
       </button>
 
       <div class="blog-modal-img-wrapper">
         <figure class="blog-modal-avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" width="80" data-blog-modal-avatar>
+          <img src="./assets/images/my-avatar.png" alt="Makram Ben Rhouma" width="60" height="60">
         </figure>
-
-        <img src="./assets/images/icon-quote.svg" alt="quote icon">
+        <div class="blog-modal-author">
+          <span class="author-name">Makram Ben Rhouma</span>
+          <span class="author-title" data-i18n="title">Full Stack &amp; DevOps Developer</span>
+        </div>
       </div>
 
       <div class="blog-modal-content">
         <div class="blog-modal-header">
-          <h4 class="h3 blog-modal-title" data-blog-modal-title>Blog Title</h4>
-          
           <div class="blog-modal-meta">
-            <div class="blog-modal-author">
-              <span class="author-name">Makram Ben Rhouma</span>
-              <span class="author-title">Full Stack & Mobile Developer</span>
-            </div>
-            <time datetime="2025-06-20" data-blog-modal-date>20 June, 2025</time>
+            <span class="modal-tag" data-blog-modal-category>Category</span>
+            <time datetime="2026-06-18" data-blog-modal-date>June 18, 2026</time>
           </div>
+          <h4 class="h3 blog-modal-title" id="blog-modal-title" data-blog-modal-title>Blog title</h4>
         </div>
 
         <div class="blog-modal-image">
@@ -1252,101 +1764,38 @@
         </div>
 
         <div class="blog-modal-text" data-blog-modal-text>
-          <p>Blog content will be loaded here...</p>
+          <p>Article content will load here.</p>
         </div>
 
         <div class="blog-modal-footer">
-          <div class="blog-modal-tags">
-            <span class="modal-tag" data-blog-modal-category>Category</span>
-          </div>
-          
           <div class="blog-modal-share">
-            <span class="share-text">Share this post:</span>
+            <span class="share-text" data-i18n="actions.share">Share this post</span>
             <div class="share-buttons">
-              <a href="#" class="share-btn linkedin" data-share-linkedin>
-                <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fmakram-rhouma%2Fportfolio" class="share-btn linkedin" data-share-linkedin aria-label="Share on LinkedIn">
+                <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
               </a>
-              <a href="#" class="share-btn twitter" data-share-twitter>
-                <ion-icon name="logo-twitter"></ion-icon>
+              <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgithub.com%2Fmakram-rhouma%2Fportfolio" class="share-btn twitter" data-share-twitter aria-label="Share on X">
+                <ion-icon name="logo-twitter" aria-hidden="true"></ion-icon>
               </a>
-              <a href="#" class="share-btn facebook" data-share-facebook>
-                <ion-icon name="logo-facebook"></ion-icon>
+              <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgithub.com%2Fmakram-rhouma%2Fportfolio" class="share-btn facebook" data-share-facebook aria-label="Share on Facebook">
+                <ion-icon name="logo-facebook" aria-hidden="true"></ion-icon>
               </a>
             </div>
           </div>
+          <button class="btn btn-ghost btn-sm" data-blog-modal-close-btn>
+            <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+            <span data-i18n="actions.backToBlog">Back to blog</span>
+          </button>
         </div>
       </div>
     </section>
   </div>
 
-</article>
-
-            
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title" data-i18n="contact.title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6386.278236303993!2d10.240456677605161!3d36.83914411854644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m3!3e0!4m0!4m0!5e0!3m2!1sfr!2stn!4v1750432152187!5m2!1sfr!2stn"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-        <section class="contact-form">
-
-          <h3 class="h3 form-title" data-i18n="contact.formTitle">Contact Form</h3>
-
-          <form action="https://formspree.io/f/xpwrjbnv" method="POST" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" data-i18n-placeholder="contact.fullName" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" data-i18n-placeholder="contact.emailAddress" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" data-i18n-placeholder="contact.yourMessage" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span data-i18n="contact.sendMessage">Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
-    </div>
-
-  </main>
-
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
+  <!-- Scripts -->
   <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
 </body>
 
 </html>
