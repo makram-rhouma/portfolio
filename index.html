@@ -42,6 +42,11 @@
         <span class="brand-mark">MR</span>
         <span class="brand-text">Makram<span>.</span></span>
       </a>
+      <div class="header-lang-mobile lang-switch" role="group" aria-label="Langue">
+        <button class="lang-btn active" data-lang-btn data-lang="fr" aria-pressed="true">FR</button>
+        <button class="lang-btn" data-lang-btn data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang-btn data-lang="de" aria-pressed="false">DE</button>
+      </div>
       <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">
         <span></span><span></span><span></span>
       </button>
@@ -86,7 +91,7 @@
           </div>
           <div class="hero-status" data-reveal>
             <span class="status-pulse" aria-hidden="true"></span>
-            <span data-i18n="hero.status">Ouvert aux opportunités · Allemagne / Remote</span>
+            <span data-i18n="hero.status">Ouvert aux opportunités · France / Allemagne / Europe</span>
           </div>
         </div>
         <div class="hero-visual" data-reveal aria-hidden="true">
@@ -836,7 +841,7 @@
               <div class="contact-row"><div class="contact-icon"><ion-icon name="mail-outline"></ion-icon></div><div><span class="contact-label" data-i18n="contact.labels.email">Email</span><a href="mailto:makram.benrhouma@gmail.com">makram.benrhouma@gmail.com</a></div></div>
               <div class="contact-row"><div class="contact-icon"><ion-icon name="call-outline"></ion-icon></div><div><span class="contact-label" data-i18n="contact.labels.phone">Téléphone</span><a href="tel:+21629290967">+216 29 290 967</a></div></div>
               <div class="contact-row"><div class="contact-icon"><ion-icon name="location-outline"></ion-icon></div><div><span class="contact-label" data-i18n="contact.labels.location">Localisation</span><span>Tunis, Tunisia</span></div></div>
-              <div class="contact-row"><div class="contact-icon"><ion-icon name="time-outline"></ion-icon></div><div><span class="contact-label" data-i18n="contact.labels.availability">Disponibilité</span><span data-i18n="contact.availability">Ouvert aux opportunités · Allemagne / Remote</span></div></div>
+              <div class="contact-row"><div class="contact-icon"><ion-icon name="time-outline"></ion-icon></div><div><span class="contact-label" data-i18n="contact.labels.availability">Disponibilité</span><span data-i18n="contact.availability">Ouvert aux opportunités · France / Allemagne / Europe</span></div></div>
             </div>
             <div class="contact-actions">
               <a class="btn btn-primary" href="mailto:makram.benrhouma@gmail.com"><ion-icon name="mail-outline"></ion-icon><span>Email</span></a>
@@ -876,6 +881,30 @@
       </div>
     </div>
   </footer>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mobile-bottom-nav" data-bottom-nav aria-label="Navigation mobile">
+    <a href="#about" class="bottom-nav-item active" data-bottom-nav-link data-section="about">
+      <ion-icon name="person-outline"></ion-icon>
+      <span data-i18n="nav.about">À propos</span>
+    </a>
+    <a href="#experience" class="bottom-nav-item" data-bottom-nav-link data-section="experience">
+      <ion-icon name="briefcase-outline"></ion-icon>
+      <span data-i18n="nav.experience">Expérience</span>
+    </a>
+    <a href="#portfolio" class="bottom-nav-item" data-bottom-nav-link data-section="portfolio">
+      <ion-icon name="grid-outline"></ion-icon>
+      <span data-i18n="nav.portfolio">Portfolio</span>
+    </a>
+    <a href="#skills" class="bottom-nav-item" data-bottom-nav-link data-section="skills">
+      <ion-icon name="code-slash-outline"></ion-icon>
+      <span data-i18n="nav.skills">Compétences</span>
+    </a>
+    <a href="#contact" class="bottom-nav-item bottom-nav-cta" data-bottom-nav-link data-section="contact">
+      <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+      <span data-i18n="nav.contact">Contact</span>
+    </a>
+  </nav>
 
   <button class="back-to-top" data-back-to-top aria-label="Retour en haut"><ion-icon name="arrow-up-outline"></ion-icon></button>
 

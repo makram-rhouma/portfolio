@@ -86,8 +86,14 @@
   /* Scroll spy */
   var sections = qsa('section[id]');
   var spyObserver = null;
+  var bottomNavLinks = qsa('[data-bottom-nav-link]');
   function setActiveLink(id) {
     navLinks.forEach(function (l) {
+      var active = l.getAttribute('data-section') === id;
+      l.classList.toggle('active', active);
+      if (active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+    bottomNavLinks.forEach(function (l) {
       var active = l.getAttribute('data-section') === id;
       l.classList.toggle('active', active);
       if (active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
